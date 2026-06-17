@@ -1,0 +1,176 @@
+<script>
+	// Image Hero (Component Tag: image-hero)
+	// Full-bleed image with overlay + centered eyebrow + serif title.
+	// Used in offer / win-back / promotional emails as a high-impact banner.
+	//
+	// KNOWN BUG: `text_color` default and `themes.light.bg` / `themes.dark.bg`
+	// are wrapped in literal backticks — strings like `"`#ffffff`"` not `"#ffffff"`.
+	// This produces invalid CSS at render time so the background falls through to
+	// transparent (and the text colour default is invalid). Either fix manually
+	// per instance via the right-hand panel, OR clean the strings here.
+	//
+	// New patterns demonstrated:
+	//   - `hidden: (props) => ...` — conditional prop visibility in the right panel
+	//   - `type: 'slider'` with `min` / `max` / `step` / `helpText` — range slider control
+	//   - `#if` + parallel branches in the template for has-link vs no-link
+
+	export const config = {
+		label: "[Image Hero]",
+		presets: [
+			{ icon: "image", label: "[Image Hero]", content: "<image-hero></image-hero>", section: "content" }
+		],
+	};
+
+	export const props = Component.defineProps({
+		theme: {
+			label: "Color theme",
+			schema: Component.props.enum(["light", "dark"]).default("light"),
+			type: "select",
+			options: [
+				{ label: "Light", value: "light" },
+				{ label: "Dark",  value: "dark"  }
+			]
+		},
+		image_src: {
+			label: "Image",
+			schema: Component.props.string().default("https://placehold.co/700x400"),
+			type: "media",
+			accept: "image/*"
+		},
+		image_alt: {
+			label: "Image alt text",
+			schema: Component.props.string().default(""),
+			type: "text"
+		},
+		image_link: {
+			label: "Image link URL",
+			schema: Component.props.string().default(""),
+			type: "text"
+		},
+		full_width: {
+			label: "Full width",
+			schema: Component.props.boolean().default(false),
+			type: "switch"
+		},
+		image_height: {
+			label: "Image height (px)",
+			schema: Component.props.number().default(400),
+			type: "number"
+		},
+		border_radius: {
+			label: "Border radius (px)",
+			schema: Component.props.number().default(8),
+			type: "number",
+			hidden: (props) => props.full_width
+		},
+		text_color: {
+			label: "Text color",
+			schema: Component.props.string().default("`#ffffff`"),
+			type: "color"
+		},
+		overlay_opacity: {
+			label: "Overlay opacity",
+			schema: Component.props.number().default(20),
+			min: 0,
+			max: 80,
+			step: 5,
+			type: "slider",
+			helpText: "Dark overlay over the entire image (0 = none)"
+		},
+		show_eyebrow: {
+			label: "Show eyebrow",
+			schema: Component.props.boolean().default(true),
+			type: "switch"
+		},
+		padding_top: {
+			label: "Padding top (px)",
+			schema: Component.props.number().default(30),
+			type: "number"
+		},
+		padding_bottom: {
+			label: "Padding bottom (px)",
+			schema: Component.props.number().default(30),
+			type: "number"
+		},
+	});
+
+	export const slots = Component.defineSlots({
+		eyebrow: { schema: Component.slots.text(), marks: ["bold"] },
+		title:   { schema: Component.slots.text(), marks: ["bold", "italic"] }
+	});
+
+	const themes = {
+		light: { bg: "`#ffffff`" },   // BUG: backticks in string — see comment at top
+		dark:  { bg: "`#1A1916`" }    // BUG: backticks in string — see comment at top
+	};
+
+	const bgColor          = (themes[props.theme] || themes["light"]).bg;
+	const effectiveWidth   = props.full_width ? 834 : 700;
+	const computedRadius   = props.full_width ? "0px" : props.border_radius + "px";
+	const innerTableStyle  = { maxWidth: effectiveWidth + "px", width: "100% !important", margin: "0 auto" };
+	const sidePadding      = props.full_width ? "0px" : "20px";
+	const paddingStyle     = { padding: props.padding_top + "px " + sidePadding + " " + props.padding_bottom + "px" };
+	const overlayColor     = "rgba(0,0,0," + (props.overlay_opacity / 100) + ")";
+
+	const heroCellStyle = {
+		background: overlayColor + " url(" + props.image_src + ") center/cover no-repeat",
+		borderRadius: computedRadius,
+		height: props.image_height + "px",
+		textAlign: "center",
+		verticalAlign: "middle",
+		padding: "32px",
+	};
+
+	const eyebrowStyle = {
+		display: "block",
+		fontFamily: "Lucida Console, Monaco, monospace, RobotoMono500",
+		fontSize: "11px",
+		fontWeight: "400",
+		lineHeight: "16px",
+		letterSpacing: "0.08em",
+		textTransform: "uppercase",
+		color: props.text_color,
+		marginBottom: "12px",
+		opacity: "0.85",
+	};
+
+	const titleStyle = {
+		fontFamily: "'Times New Roman', Times, serif",
+		fontSize: "64px",
+		fontWeight: "400",
+		lineHeight: "0.95",
+		letterSpacing: "-1px",
+		color: props.text_color,
+		textAlign: "center",
+		margin: "0",
+		display: "block",
+	};
+
+	const linkStyle = { display: "inline-block", textDecoration: "none" };
+	const hasLink   = props.image_link && props.image_link.trim() !== "";
+</script>
+
+<template>
+<table #root width="834" align="center"
+       :style="`max-width:834px;width:100%;margin:0 auto;background:${bgColor};`"
+       cellpadding="0" cellspacing="0" role="presentation">
+	<tr>
+		<td :style="paddingStyle">
+			<table :width="effectiveWidth" align="center" :style="innerTableStyle" cellpadding="0" cellspacing="0">
+				<tr>
+					<td :style="heroCellStyle">
+						<a #if="hasLink" :href="props.image_link" target="_blank" :style="linkStyle">
+							<span #if="props.show_eyebrow" :style="eyebrowStyle"><slot name="eyebrow">New feature</slot></span>
+							<span :style="titleStyle"><slot name="title">Welcome to Programa</slot></span>
+						</a>
+						<div #if="!hasLink" style="display:inline-block;">
+							<span #if="props.show_eyebrow" :style="eyebrowStyle"><slot name="eyebrow">New feature</slot></span>
+							<span :style="titleStyle"><slot name="title">Welcome to Programa</slot></span>
+						</div>
+					</td>
+				</tr>
+			</table>
+		</td>
+	</tr>
+</table>
+</template>

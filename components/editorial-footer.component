@@ -1,0 +1,264 @@
+<script>
+	export const config = {
+  label: 'Editorial Footer',
+  allowedParents: ['x-section', 'x-box', 'main-layout'],
+  presets: [
+    {
+      icon: 'barefoot',
+      label: 'Editorial Footer',
+      content: '<editorial-footer></editorial-footer>',
+      section: 'Footer',
+    },
+  ],
+};
+
+	export const slots = Component.defineSlots({
+		text: {
+			schema: Component.slots.text(),
+			marks: ['bold', 'italic', 'underline', 'color', 'link', 'linebreak'],
+		},
+	});
+
+	export const props = Component.defineProps({
+		theme: {
+			label: 'Color theme',
+			schema: Component.props.enum(['light', 'dark']).default('light'),
+			type: 'select',
+			options: [
+				{ label: 'Light', value: 'light' },
+				{ label: 'Dark',  value: 'dark'  },
+			],
+		},
+		padding_top: {
+			label: 'Padding top (px)',
+			schema: Component.props.number().default(20),
+			type: 'number',
+		},
+		padding_bottom: {
+			label: 'Padding bottom (px)',
+			schema: Component.props.number().default(60),
+			type: 'number',
+		},
+
+		// Social: Instagram
+		instagram_src_light: {
+			label: 'Instagram icon (Light theme)',
+			schema: Component.props.string().default('https://userimg-assets.customeriomail.com/images/client-env-215503/01KT1T5G5PXQEJ7PGHMQCQ5CWD.png'),
+			type: 'media',
+			accept: 'image/*',
+		},
+		instagram_src_dark: {
+			label: 'Instagram icon (Dark theme)',
+			schema: Component.props.string().default('https://userimg-assets.customeriomail.com/images/client-env-215503/01KT1T2H1NRV8W6Z58G8RMR7BC.png'),
+			type: 'media',
+			accept: 'image/*',
+		},
+		instagram_link: {
+			label: 'Instagram link',
+			schema: Component.props.string().default('https://www.instagram.com/programahq/'),
+			type: 'url',
+		},
+		instagram_alt: {
+			label: 'Instagram alt text',
+			schema: Component.props.string().default('Instagram'),
+			type: 'text',
+		},
+
+		// Social: LinkedIn
+		linkedin_src_light: {
+			label: 'LinkedIn icon (Light theme)',
+			schema: Component.props.string().default('https://userimg-assets.customeriomail.com/images/client-env-215503/01KT1T5VMP2T9NBBGYRCRB3RJ5.png'),
+			type: 'media',
+			accept: 'image/*',
+		},
+		linkedin_src_dark: {
+			label: 'LinkedIn icon (Dark theme)',
+			schema: Component.props.string().default('https://userimg-assets.customeriomail.com/images/client-env-215503/01KT1T5VYWMHQ38T5BAR6X9FMX.png'),
+			type: 'media',
+			accept: 'image/*',
+		},
+		linkedin_link: {
+			label: 'LinkedIn link',
+			schema: Component.props.string().default('https://www.linkedin.com/company/programahq'),
+			type: 'url',
+		},
+		linkedin_alt: {
+			label: 'LinkedIn alt text',
+			schema: Component.props.string().default('Linkedin'),
+			type: 'text',
+		},
+
+		// Social: TikTok
+		tiktok_src_light: {
+			label: 'TikTok icon (Light theme)',
+			schema: Component.props.string().default('https://userimg-assets.customeriomail.com/images/client-env-215503/01KT1T5VMQNC6VK4TJ3PP2JCYG.png'),
+			type: 'media',
+			accept: 'image/*',
+		},
+		tiktok_src_dark: {
+			label: 'TikTok icon (Dark theme)',
+			schema: Component.props.string().default('https://userimg-assets.customeriomail.com/images/client-env-215503/01KT1T5VMQ08RNZ8ZY8P01GVCE.png'),
+			type: 'media',
+			accept: 'image/*',
+		},
+		tiktok_link: {
+			label: 'TikTok link',
+			schema: Component.props.string().default('https://www.tiktok.com/@programa_hq'),
+			type: 'url',
+		},
+		tiktok_alt: {
+			label: 'TikTok alt text',
+			schema: Component.props.string().default('tik-tok'),
+			type: 'text',
+		},
+
+		// Social: YouTube
+		youtube_src_light: {
+			label: 'YouTube icon (Light theme)',
+			schema: Component.props.string().default('https://userimg-assets.customeriomail.com/images/client-env-215503/01KT1T5VN74V15D54NCNX4Z375.png'),
+			type: 'media',
+			accept: 'image/*',
+		},
+		youtube_src_dark: {
+			label: 'YouTube icon (Dark theme)',
+			schema: Component.props.string().default('https://userimg-assets.customeriomail.com/images/client-env-215503/01KT1T5VMWA19FET230AVYTPDF.png'),
+			type: 'media',
+			accept: 'image/*',
+		},
+		youtube_link: {
+			label: 'YouTube link',
+			schema: Component.props.string().default('https://www.youtube.com/channel/UC6LylAimQ_1hHK7gHy11yMg'),
+			type: 'url',
+		},
+		youtube_alt: {
+			label: 'YouTube alt text',
+			schema: Component.props.string().default('youtube'),
+			type: 'text',
+		},
+
+		// Social: Facebook
+		facebook_src_light: {
+			label: 'Facebook icon (Light theme)',
+			schema: Component.props.string().default('https://userimg-assets.customeriomail.com/images/client-env-215503/01KT1T2GX7B1EF4D7A77MSGC3W.png'),
+			type: 'media',
+			accept: 'image/*',
+		},
+		facebook_src_dark: {
+			label: 'Facebook icon (Dark theme)',
+			schema: Component.props.string().default('https://userimg-assets.customeriomail.com/images/client-env-215503/01KT1T2GX8PYHCRHS6TW7TG36X.png'),
+			type: 'media',
+			accept: 'image/*',
+		},
+		facebook_link: {
+			label: 'Facebook link',
+			schema: Component.props.string().default('https://www.facebook.com/programaHQ'),
+			type: 'url',
+		},
+		facebook_alt: {
+			label: 'Facebook alt text',
+			schema: Component.props.string().default('Facebook'),
+			type: 'text',
+		},
+
+		// Unsubscribe
+		unsubscribe_link: {
+			label: 'Unsubscribe link',
+			schema: Component.props.string().default('{% unsubscribe_url %}'),
+			type: 'url',
+		},
+	});
+
+	const themes = {
+		light: { bg: '#ffffff', top_text: '#7B736C', alt_color: '#000000', bottom: '#AAA59C' },
+		dark:  { bg: '#1A1916', top_text: '#8C8C8A', alt_color: '#ffffff', bottom: '#484745' },
+	};
+
+	const currentTheme = themes[props.theme] || themes['light'];
+	const t = currentTheme;
+
+	// Theme-paired media resolution
+	const instagramSrc = props.theme === 'dark' ? props.instagram_src_dark : props.instagram_src_light;
+	const linkedinSrc  = props.theme === 'dark' ? props.linkedin_src_dark  : props.linkedin_src_light;
+	const tiktokSrc    = props.theme === 'dark' ? props.tiktok_src_dark    : props.tiktok_src_light;
+	const youtubeSrc   = props.theme === 'dark' ? props.youtube_src_dark   : props.youtube_src_light;
+	const facebookSrc  = props.theme === 'dark' ? props.facebook_src_dark  : props.facebook_src_light;
+</script>
+
+<template>
+<table class="w-100p" width="834" align="center"
+		:style="`background:${t.bg}; max-width:834px; margin:0 auto;`"
+		cellpadding="0" cellspacing="0" role="presentation">
+		<tr>
+			<td class="pt-15 pb-30 plr-15-370"
+				:style="`padding:${props.padding_top}px 20px ${props.padding_bottom}px;`">
+				<table width="475" align="center"
+					style="max-width:475px; width:100% !important; margin:0 auto;"
+					cellpadding="0" cellspacing="0" role="presentation">
+
+					<tr>
+						<td :class="{ 'l-gray': props.theme === 'dark' }" align="center"
+							:style="`font:12px/18px Arial, Helvetica, sans-serif, Inter; color:${t.top_text};`">
+							<slot name="text">I'm writing to you from Notion's San Francisco office, looking at a portrait of computing pioneer Doug Engelbart. In his 1962 paper Augmenting Human Intellect</slot>
+						</td>
+					</tr>
+
+					<tr>
+						<td style="padding:19px 0;">
+							<table align="center" style="margin:0 auto;" cellpadding="0" cellspacing="0" role="presentation">
+								<tr>
+									<td class="active-i wi-25-370" align="center">
+										<a target="_blank" style="text-decoration:none;" :href="props.instagram_link">
+											<img :src="instagramSrc" width="28"
+												:style="`width:28px; font:700 16px/20px Arial, Helvetica, sans-serif; color:${t.alt_color}; vertical-align:top;`"
+												:alt="props.instagram_alt" />
+										</a>
+									</td>
+									<td width="2"></td>
+									<td class="active-i wi-25-370" align="center">
+										<a target="_blank" style="text-decoration:none;" :href="props.linkedin_link">
+											<img :src="linkedinSrc" width="28"
+												:style="`width:28px; font:700 16px/20px Arial, Helvetica, sans-serif; color:${t.alt_color}; vertical-align:top;`"
+												:alt="props.linkedin_alt" />
+										</a>
+									</td>
+									<td width="2"></td>
+									<td class="active-i wi-25-370" align="center">
+										<a target="_blank" style="text-decoration:none;" :href="props.tiktok_link">
+											<img :src="tiktokSrc" width="28"
+												:style="`width:28px; font:700 16px/20px Arial, Helvetica, sans-serif; color:${t.alt_color}; vertical-align:top;`"
+												:alt="props.tiktok_alt" />
+										</a>
+									</td>
+									<td width="2"></td>
+									<td class="active-i wi-25-370" align="center">
+										<a target="_blank" style="text-decoration:none;" :href="props.youtube_link">
+											<img :src="youtubeSrc" width="28"
+												:style="`width:28px; font:700 16px/20px Arial, Helvetica, sans-serif; color:${t.alt_color}; vertical-align:top;`"
+												:alt="props.youtube_alt" />
+										</a>
+									</td>
+									<td width="2"></td>
+									<td class="active-i wi-25-370" align="center">
+										<a target="_blank" style="text-decoration:none;" :href="props.facebook_link">
+											<img :src="facebookSrc" width="28"
+												:style="`width:28px; font:700 16px/20px Arial, Helvetica, sans-serif; color:${t.alt_color}; vertical-align:top;`"
+												:alt="props.facebook_alt" />
+										</a>
+									</td>
+								</tr>
+							</table>
+						</td>
+					</tr>
+
+					<tr>
+						<td class="h-u" align="center"
+							:style="`font:12px/16px Lucida Console, Monaco, monospace, RobotoMono; color:${t.bottom}; text-transform:uppercase;`">
+							&copy; Programa {{ 'now' | date: '%Y' }}&emsp;<a :style="`color:${t.bottom}; text-decoration:none;`" :href="props.unsubscribe_link">Unsubscribe</a>
+						</td>
+					</tr>
+
+				</table>
+			</td>
+		</tr>
+	</table>
+</template>

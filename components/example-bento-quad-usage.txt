@@ -1,0 +1,50 @@
+// Example usage of bento-trio-wrap configured as a 2x2 Quad layout.
+// Pasted into the email's main-layout markup. Demonstrates:
+//   1. `#set:prop_name="value"` to override a component's prop at insertion time.
+//   2. `<fragment #slot="slot_name">content</fragment>` to populate a named slot.
+//
+// The Quad layout is triggered by `#set:quad_layout="true"` on the wrap, which
+// in turn sets the `bento-quad` context that child cards read to switch to
+// 340px card width (instead of the default 206px Trio width).
+
+<bento-trio-wrap #set:quad_layout="true">
+
+  <bento-trio-row>
+    <bento-trio-card
+      #set:show_gap_before="false"
+      image_src="https://userimg-assets.customeriomail.com/images/client-env-215503/01KV4MJ2BMWJET04QNG2AZAXWP.png"
+      image_link="https://app.programa.design/projects"
+    >
+      <fragment #slot="product_name"><span style="color: #2b2926">Publish anywhere</span></fragment>
+      <fragment #slot="brand_title">Share a live link with clients, or publish directly to your Programa client dashboard. One click, always up to date.</fragment>
+    </bento-trio-card>
+
+    <bento-trio-card
+      image_src="https://userimg-assets.customeriomail.com/images/client-env-215503/01KV4MJ2B65XKFQCQCQ2E394AK.png"
+      image_link="https://app.programa.design/projects"
+    >
+      <fragment #slot="product_name"><span style="color: #2b2926">Inline approvals</span></fragment>
+      <fragment #slot="brand_title">Approve, reject, or comment on each spec individually. No "can you remind me which lamp you meant?"</fragment>
+    </bento-trio-card>
+  </bento-trio-row>
+
+  <bento-trio-row>
+    <bento-trio-card
+      #set:show_gap_before="false"
+      image_src="https://userimg-assets.customeriomail.com/images/client-env-215503/01KV4MJ2JZ8MRY01MZZKS16SBZ.png"
+      image_link="https://app.programa.design/projects"
+    >
+      <fragment #slot="product_name"><span style="color: #2b2926">Always current</span></fragment>
+      <fragment #slot="brand_title">Update a product, and the dashboard updates with it. No PDF version control.</fragment>
+    </bento-trio-card>
+
+    <bento-trio-card
+      image_src="https://userimg-assets.customeriomail.com/images/client-env-215503/01KTR4KWPAX0Y5PGRM919CT6N2.png"
+      image_link="https://app.programa.design/projects"
+    >
+      <fragment #slot="product_name"><span style="color: #2b2926">Branded and professional</span></fragment>
+      <fragment #slot="brand_title">Your logo, your colours, your project tone. Clients see your studio's work, not Programa's.</fragment>
+    </bento-trio-card>
+  </bento-trio-row>
+
+</bento-trio-wrap>

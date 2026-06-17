@@ -1,0 +1,76 @@
+<!--
+  Example: Newsletter email template
+  Used for the Weekly Update / Office Hours newsletter cadence (~457k sends/quarter).
+  Composition shows the heaviest use of components in any single template.
+  Includes both legacy (serge-prefixed) and current versions of some components —
+  e.g. <serge-simple-hero> + nothing else uses old hero; <serge-display-hero> + <display-hero>
+  side by side. Cleanup opportunity.
+-->
+
+<x-base>
+  <main-layout body_bg="#F0EFED">
+
+    <serge-logo theme="light"></serge-logo>
+
+    <!-- DEAD MARKUP: <buttons-section> doesn't exist in the workspace.
+         Renders as empty/invisible. Confirmed by CIO's agent on 2026-06-17.
+         Cleanup: remove from production templates. -->
+    <buttons-section></buttons-section>
+    <buttons-section></buttons-section>
+
+    <serge-simple-hero></serge-simple-hero>
+
+    <image-feature-list-block></image-feature-list-block>
+    <image-feature-list-block></image-feature-list-block>
+    <image-feature-list-block></image-feature-list-block>
+    <image-feature-list-block></image-feature-list-block>
+    <image-feature-list-block></image-feature-list-block>
+    <image-feature-list-block></image-feature-list-block>
+    <image-feature-list-block></image-feature-list-block>
+
+    <serge-display-hero></serge-display-hero>
+
+    <display-hero theme="light">
+      <fragment #slot="meta_left">Office Hours</fragment>
+      <fragment #slot="meta_right">June 2026</fragment>
+      <fragment #slot="heading">Newsletter</fragment>
+    </display-hero>
+
+    <image-block :full_width="false" :square_ratio="false" :show_border="false" theme="light"></image-block>
+
+    <!-- NOTE: `:numbered="true"` is the old prop. Current text-points uses `marker_style="numbers"`. -->
+    <feature-points-block :points_count="5" theme="light" title_font="inter" :numbered="true">
+      <fragment #slot="button_text">Get started</fragment>
+    </feature-points-block>
+
+    <serge-tip></serge-tip>
+
+    <image-feature-list-block></image-feature-list-block>
+    <image-feature-list-block></image-feature-list-block>
+    <serge-editorial-footer></serge-editorial-footer>
+    <image-feature-list-block></image-feature-list-block>
+
+    <feature-points-block></feature-points-block>
+
+    <serge-notice-wrap>
+      <serge-notice-row image_src="https://userimg-assets.customeriomail.com/images/client-env-215503/01KT324MSQ9VFSS7RFAAK9HBBT.png">
+        <fragment #slot="title">Get started with the new Web Clipper</fragment>
+      </serge-notice-row>
+    </serge-notice-wrap>
+
+    <feature-points-block :points_count="5" theme="light" title_font="inter" :numbered="true">
+      <fragment #slot="button_text">Get started</fragment>
+    </feature-points-block>
+
+    <bento-trio-wrap theme="light">
+      <bento-trio-row>
+        <bento-trio-card #set:show_gap_before="false"></bento-trio-card>
+        <bento-trio-card></bento-trio-card>
+        <bento-trio-card></bento-trio-card>
+      </bento-trio-row>
+    </bento-trio-wrap>
+
+    <editorial-footer theme="light"></editorial-footer>
+
+  </main-layout>
+</x-base>

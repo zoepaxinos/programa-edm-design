@@ -1,0 +1,63 @@
+<script>
+export const config = {
+  label: 'Text',
+  allowedParents: ['x-section', 'x-box', 'main-layout'],
+  presets: [{
+    icon: 'title',
+    label: 'Text',
+    content: '<editorial-text-block></editorial-text-block>',
+    section: 'Copy',
+  }],
+};
+
+export const slots = Component.defineSlots({
+  title: { schema: Component.slots.text(), marks: ['bold','italic','underline','color','linebreak'] },
+  body: { schema: Component.slots.text(), marks: ['bold','italic','underline','color','link','linebreak'] },
+  button_text: { schema: Component.slots.text(), marks: ['bold'] },
+});
+
+export const props = Component.defineProps({
+  theme: {
+    label: 'Color theme',
+    schema: Component.props.enum(['light','dark']).default('light'),
+    type: 'select',
+    options: [
+      { label: 'Light', value: 'light' },
+      { label: 'Dark',  value: 'dark'  },
+    ],
+  },
+  show_title: { label: 'Show title', schema: Component.props.boolean().default(true), type: 'switch' },
+  use_inter_title: { label: 'Use Inter for title', schema: Component.props.boolean().default(false), type: 'switch' },
+  center_align: { label: 'Center align text', schema: Component.props.boolean().default(false), type: 'switch' },
+  show_button: { label: 'Show button', schema: Component.props.boolean().default(false), type: 'switch' },
+  btn_link: { label: 'Button link', schema: Component.props.string().default('https://app.programa.design/book-a-demo'), type: 'url' },
+  padding_top: { label: 'Padding top (px)', schema: Component.props.number().default(30), type: 'number' },
+  padding_bottom: { label: 'Padding bottom (px)', schema: Component.props.number().default(30), type: 'number' },
+});
+
+const isDark = props.theme === 'dark';
+const bg = isDark ? '#1A1916' : '#ffffff';
+const text = isDark ? '#ffffff' : '#1A1916';
+const textAlignValue = props.center_align ? 'center' : 'left';
+const outerStyle = { background: bg, maxWidth: '834px', margin: '0 auto' };
+const titleFont = props.use_inter_title ? '500 20px/28px Inter,Arial,sans-serif' : "400 32px/40px 'Times New Roman', Times, serif";
+const titleStyle = { padding: '0 0 12px', font: titleFont, color: text, textAlign: textAlignValue };
+const bodyStyle = { font: '400 16px/24px Inter,Arial,sans-serif', color: text, textAlign: textAlignValue };
+const paddingStyle = { padding: props.padding_top + 'px 20px ' + props.padding_bottom + 'px' };
+const btnBg = '#1A1916';
+const btnColor = '#ffffff';
+const btnBorder = '1px solid rgba(255,255,255,0.10)';
+const btnShadow = '0 1px 2px 0 rgba(0,0,0,0.12), 0 0.75px 0 0 rgba(255,255,255,0.4)';
+const btnStyle = { display: 'inline-block', padding: '6px 10px', lineHeight: '22px', background: btnBg, color: btnColor, fontFamily: "'Inter', sans-serif", fontSize: '16px', fontWeight: '400', textDecoration: 'none', borderRadius: '8px', border: btnBorder, boxShadow: btnShadow };
+</script>
+
+<template>
+<table #root class="w-100p" width="834" align="center" :style="outerStyle" cellpadding="0" cellspacing="0" role="presentation">
+<tr><td :class="{ 'l-white': isDark }" class="ptb-15 plr-15-370" :style="paddingStyle">
+<table width="700" align="center" style="max-width:700px;width:100% !important;margin:0 auto;" cellpadding="0" cellspacing="0">
+<tr #if="props.show_title"><td :style="titleStyle"><slot name="title">Where suppliers help designers bring projects to life</slot></td></tr>
+<tr><td :style="bodyStyle"><slot name="body">Add your body text here.</slot></td></tr>
+<tr #if="props.show_button"><td :style="`padding:20px 0 0; text-align:${textAlignValue};`"><a target="_blank" :href="props.btn_link" :style="btnStyle"><slot name="button_text">Book a demo</slot></a></td></tr>
+</table></td></tr>
+</table>
+</template>

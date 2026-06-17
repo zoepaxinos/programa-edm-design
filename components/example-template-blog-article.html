@@ -1,0 +1,55 @@
+<!--
+  Example: Blog article email template
+  Used for the Marketing Your Business / "Business for Interior Designers" Q&A series
+  (~141k sends/quarter).
+  Light theme.
+  Demonstrates:
+    - References to globalStyles tokens via `globalStyles.colors.<id>` (CIO workspace-level vars)
+    - simple-hero with custom pill colours bound to globalStyles
+    - hosts-wrap used as a single-card author profile (not testimonial)
+    - feature-points-block with `:show_body="true"` and a count override
+-->
+
+<x-base>
+  <main-layout body_bg="#F0EFED">
+
+    <serge-logo :padding_top="30"></serge-logo>
+
+    <!-- DEAD MARKUP: <buttons-section> doesn't exist in the workspace.
+         Renders as empty/invisible. Cleanup: remove from production templates. -->
+    <buttons-section></buttons-section>
+    <buttons-section></buttons-section>
+
+    <!-- Pill colours bound to workspace global styles for brand consistency -->
+    <simple-hero :pill_bg="globalStyles.colors.bluelight_k7uq2qeuydlh" :pill_border="globalStyles.colors.blue_vc92guyew2fw">
+      <fragment #slot="label"><span style="color: rgb(30, 58, 138);">Business</span></fragment>
+      <fragment #slot="title">A client asks for a discount.<br>Now what?</fragment>
+    </simple-hero>
+
+    <!-- hosts-wrap used as an author profile card (single host, padding overrides) -->
+    <hosts-wrap :padding_top="10" :padding_bottom="0">
+      <hosts-row avatar_src="https://userimg-assets.customeriomail.com/images/client-env-215503/01KT687XE2X2KSK27SNGTP1M1N.jpeg" image_src="https://userimg-assets.customeriomail.com/images/client-env-215503/01KT6856780X1GWS8G8AWDJPWZ.jpg">
+        <fragment #slot="name_top">The Design Coach</fragment>
+        <fragment #slot="name_bottom">Andrew Mitchell</fragment>
+        <fragment #slot="author_title">Business Coach</fragment>
+      </hosts-row>
+    </hosts-wrap>
+
+    <image-feature-list-block></image-feature-list-block>
+    <image-feature-list-block></image-feature-list-block>
+    <image-feature-list-block></image-feature-list-block>
+    <image-feature-list-block></image-feature-list-block>
+    <image-feature-list-block></image-feature-list-block>
+    <image-feature-list-block></image-feature-list-block>
+    <image-feature-list-block></image-feature-list-block>
+
+    <feature-points-block :points_count="4" :show_body="true" title_font="inter" :show_button="true">
+      <fragment #slot="title"><strong>What you'll learn:</strong></fragment>
+    </feature-points-block>
+
+    <serge-editorial-footer></serge-editorial-footer>
+    <image-feature-list-block></image-feature-list-block>
+    <editorial-footer></editorial-footer>
+
+  </main-layout>
+</x-base>

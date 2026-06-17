@@ -1,0 +1,56 @@
+<!--
+  Example: Reactivation Offer email template
+  Used for win-back campaigns targeting churned/lapsed users.
+  Dark theme variant.
+  Introduces <image-hero> — a NEW component not yet in this repo
+  (uses slots eyebrow/title and props image_src, full_width, theme, overlay_opacity).
+-->
+
+<x-base>
+  <main-layout body_bg="#F0EFED">
+
+    <serge-logo theme="dark"></serge-logo>
+
+    <!-- DEAD MARKUP: <buttons-section> doesn't exist in the workspace.
+         Renders as empty/invisible. Cleanup: remove from production templates. -->
+    <buttons-section></buttons-section>
+    <buttons-section></buttons-section>
+
+    <serge-simple-hero></serge-simple-hero>
+
+    <image-feature-list-block></image-feature-list-block>
+    <image-feature-list-block></image-feature-list-block>
+    <image-feature-list-block></image-feature-list-block>
+    <image-feature-list-block></image-feature-list-block>
+    <image-feature-list-block></image-feature-list-block>
+    <image-feature-list-block></image-feature-list-block>
+    <image-feature-list-block></image-feature-list-block>
+
+    <serge-display-hero></serge-display-hero>
+
+    <!-- image-hero: NEW component not yet sourced. Used here as the offer banner. -->
+    <image-hero image_src="https://userimg-assets.customeriomail.com/images/client-env-215503/01KT8JWEFE1QVBJYHN9K0MTCTM.jpg" :full_width="false" theme="dark" :overlay_opacity="45">
+      <fragment #slot="eyebrow">We saved your seat</fragment>
+      <fragment #slot="title">Here's 30% off</fragment>
+    </image-hero>
+
+    <editorial-text-block :show_button="true" theme="dark" :center_align="true">
+      <fragment #slot="title">A lot's happened since you left.</fragment>
+      <fragment #slot="body">New presentations feature. Faster schedules. A web clipper that actually works. Your studio's projects are still waiting for you - and right now, we'll knock 30% off your first 3 months to make it easy.</fragment>
+      <fragment #slot="button_text">Claim your discount</fragment>
+    </editorial-text-block>
+
+    <!-- NOTE: malformed HTML — `<hosts-row>` without closing tag. Preserved as production. -->
+    <hosts-wrap theme="dark">
+      <hosts-row image_src="https://userimg-assets.customeriomail.com/images/client-env-215503/01KT2WJXDSA5V2D98R3RCJ6HAD.jpg" avatar_src="https://userimg-assets.customeriomail.com/images/client-env-215503/01KT687XE2X2KSK27SNGTP1M1N.jpeg">
+      <hosts-row>
+    </hosts-wrap>
+
+    <image-feature-list-block></image-feature-list-block>
+    <image-feature-list-block></image-feature-list-block>
+    <serge-editorial-footer></serge-editorial-footer>
+    <image-feature-list-block></image-feature-list-block>
+    <editorial-footer theme="dark"></editorial-footer>
+
+  </main-layout>
+</x-base>

@@ -1,0 +1,379 @@
+<script>
+	export const config = {
+		label: 'Footer New',
+		allowedParents: ['x-section', 'x-box', 'main-layout'],
+		presets: [
+			{
+				label: 'Footer New',
+				content: '<footer-new></footer-new>',
+				section: 'Footer',
+			},
+		],
+	};
+
+	export const props = Component.defineProps({
+		theme: {
+			label: 'Color theme',
+			schema: Component.props.enum(['light', 'dark']).default('light'),
+			type: 'select',
+			options: [
+				{ label: 'Light', value: 'light' },
+				{ label: 'Dark',  value: 'dark'  },
+			],
+		},
+		padding_top: {
+			label: 'Padding top (px)',
+			schema: Component.props.number().default(20),
+			type: 'number',
+		},
+		padding_bottom: {
+			label: 'Padding bottom (px)',
+			schema: Component.props.number().default(60),
+			type: 'number',
+		},
+
+		// Social: Instagram
+		instagram_src_light: {
+			label: 'Instagram icon (Light theme)',
+			schema: Component.props.string().default('https://userimg-assets.customeriomail.com/images/client-env-215503/01KT1T5G5PXQEJ7PGHMQCQ5CWD.png'),
+			type: 'media',
+			accept: 'image/*',
+		},
+		instagram_src_dark: {
+			label: 'Instagram icon (Dark theme)',
+			schema: Component.props.string().default('https://userimg-assets.customeriomail.com/images/client-env-215503/01KT1T2H1NRV8W6Z58G8RMR7BC.png'),
+			type: 'media',
+			accept: 'image/*',
+		},
+		instagram_link: {
+			label: 'Instagram link',
+			schema: Component.props.string().default('https://www.instagram.com/programahq/'),
+			type: 'url',
+		},
+		instagram_alt: {
+			label: 'Instagram alt text',
+			schema: Component.props.string().default('Instagram'),
+			type: 'text',
+		},
+
+		// Social: LinkedIn
+		linkedin_src_light: {
+			label: 'LinkedIn icon (Light theme)',
+			schema: Component.props.string().default('https://userimg-assets.customeriomail.com/images/client-env-215503/01KT1T5VMP2T9NBBGYRCRB3RJ5.png'),
+			type: 'media',
+			accept: 'image/*',
+		},
+		linkedin_src_dark: {
+			label: 'LinkedIn icon (Dark theme)',
+			schema: Component.props.string().default('https://userimg-assets.customeriomail.com/images/client-env-215503/01KT1T5VYWMHQ38T5BAR6X9FMX.png'),
+			type: 'media',
+			accept: 'image/*',
+		},
+		linkedin_link: {
+			label: 'LinkedIn link',
+			schema: Component.props.string().default('https://www.linkedin.com/company/programahq'),
+			type: 'url',
+		},
+		linkedin_alt: {
+			label: 'LinkedIn alt text',
+			schema: Component.props.string().default('Linkedin'),
+			type: 'text',
+		},
+
+		// Social: TikTok
+		tiktok_src_light: {
+			label: 'TikTok icon (Light theme)',
+			schema: Component.props.string().default('https://userimg-assets.customeriomail.com/images/client-env-215503/01KT1T5VMQNC6VK4TJ3PP2JCYG.png'),
+			type: 'media',
+			accept: 'image/*',
+		},
+		tiktok_src_dark: {
+			label: 'TikTok icon (Dark theme)',
+			schema: Component.props.string().default('https://userimg-assets.customeriomail.com/images/client-env-215503/01KT1T5VMQ08RNZ8ZY8P01GVCE.png'),
+			type: 'media',
+			accept: 'image/*',
+		},
+		tiktok_link: {
+			label: 'TikTok link',
+			schema: Component.props.string().default('https://www.tiktok.com/@programa_hq'),
+			type: 'url',
+		},
+		tiktok_alt: {
+			label: 'TikTok alt text',
+			schema: Component.props.string().default('tik-tok'),
+			type: 'text',
+		},
+
+		// Social: YouTube
+		youtube_src_light: {
+			label: 'YouTube icon (Light theme)',
+			schema: Component.props.string().default('https://userimg-assets.customeriomail.com/images/client-env-215503/01KT1T5VN74V15D54NCNX4Z375.png'),
+			type: 'media',
+			accept: 'image/*',
+		},
+		youtube_src_dark: {
+			label: 'YouTube icon (Dark theme)',
+			schema: Component.props.string().default('https://userimg-assets.customeriomail.com/images/client-env-215503/01KT1T5VMWA19FET230AVYTPDF.png'),
+			type: 'media',
+			accept: 'image/*',
+		},
+		youtube_link: {
+			label: 'YouTube link',
+			schema: Component.props.string().default('https://www.youtube.com/channel/UC6LylAimQ_1hHK7gHy11yMg'),
+			type: 'url',
+		},
+		youtube_alt: {
+			label: 'YouTube alt text',
+			schema: Component.props.string().default('youtube'),
+			type: 'text',
+		},
+
+		// Social: Facebook
+		facebook_src_light: {
+			label: 'Facebook icon (Light theme)',
+			schema: Component.props.string().default('https://userimg-assets.customeriomail.com/images/client-env-215503/01KT1T2GX7B1EF4D7A77MSGC3W.png'),
+			type: 'media',
+			accept: 'image/*',
+		},
+		facebook_src_dark: {
+			label: 'Facebook icon (Dark theme)',
+			schema: Component.props.string().default('https://userimg-assets.customeriomail.com/images/client-env-215503/01KT1T2GX8PYHCRHS6TW7TG36X.png'),
+			type: 'media',
+			accept: 'image/*',
+		},
+		facebook_link: {
+			label: 'Facebook link',
+			schema: Component.props.string().default('https://www.facebook.com/programaHQ'),
+			type: 'url',
+		},
+		facebook_alt: {
+			label: 'Facebook alt text',
+			schema: Component.props.string().default('Facebook'),
+			type: 'text',
+		},
+
+		// Login button
+		login_src_light: {
+			label: 'Login button (Light theme)',
+			schema: Component.props.string().default('https://userimg-assets.customeriomail.com/images/client-env-215503/01KT1T2GX83JEY9EQEMRB9ST4J.png'),
+			type: 'media',
+			accept: 'image/*',
+		},
+		login_src_dark: {
+			label: 'Login button (Dark theme)',
+			schema: Component.props.string().default('https://userimg-assets.customeriomail.com/images/client-env-215503/01KT1T584WWA283E2PJA2QCMRD.png'),
+			type: 'media',
+			accept: 'image/*',
+		},
+		login_link: {
+			label: 'Login link',
+			schema: Component.props.string().default('https://app.programa.design/login'),
+			type: 'url',
+		},
+		login_alt: {
+			label: 'Login alt text',
+			schema: Component.props.string().default('Log in'),
+			type: 'text',
+		},
+
+		// Get started button (same image in both themes)
+		getstarted_src: {
+			label: 'Get started button',
+			schema: Component.props.string().default('https://userimg-assets.customeriomail.com/images/client-env-215503/01KT1T2H1KPTM1XJZZ7HVNP9B0.png'),
+			type: 'media',
+			accept: 'image/*',
+		},
+		getstarted_link: {
+			label: 'Get started link',
+			schema: Component.props.string().default('https://app.programa.design/register'),
+			type: 'url',
+		},
+		getstarted_alt: {
+			label: 'Get started alt text',
+			schema: Component.props.string().default('Get started'),
+			type: 'text',
+		},
+
+		// Footer links
+		terms_link: {
+			label: 'Terms link',
+			schema: Component.props.string().default('https://programa.design/terms-and-conditions'),
+			type: 'url',
+		},
+		privacy_link: {
+			label: 'Privacy link',
+			schema: Component.props.string().default('https://programa.design/privacy-policy'),
+			type: 'url',
+		},
+		help_link: {
+			label: 'Help Centre link',
+			schema: Component.props.string().default('https://intercom.help/programa/en'),
+			type: 'url',
+		},
+		unsubscribe_link: {
+			label: 'Unsubscribe link',
+			schema: Component.props.string().default('{% unsubscribe_url %}'),
+			type: 'url',
+		},
+	});
+
+	const themes = {
+		light: { bg: '#ffffff', meta: '#7B736C', alt_color: '#000000' },
+		dark:  { bg: '#1A1916', meta: '#8C8C8A', alt_color: '#ffffff' },
+	};
+
+	const currentTheme = themes[props.theme] || themes['light'];
+	const t = currentTheme;
+
+	// Theme-paired media resolution
+	const instagramSrc = props.theme === 'dark' ? props.instagram_src_dark : props.instagram_src_light;
+	const linkedinSrc  = props.theme === 'dark' ? props.linkedin_src_dark  : props.linkedin_src_light;
+	const tiktokSrc    = props.theme === 'dark' ? props.tiktok_src_dark    : props.tiktok_src_light;
+	const youtubeSrc   = props.theme === 'dark' ? props.youtube_src_dark   : props.youtube_src_light;
+	const facebookSrc  = props.theme === 'dark' ? props.facebook_src_dark  : props.facebook_src_light;
+	const loginSrc     = props.theme === 'dark' ? props.login_src_dark     : props.login_src_light;
+</script>
+
+<template>
+<table class="w-100p" width="834" align="center"
+		:style="`background:${t.bg}; max-width:834px; margin:0 auto;`"
+		cellpadding="0" cellspacing="0" role="presentation">
+		<tr>
+			<td :class="{ 'l-gray': props.theme === 'dark' }" class="plr-15-370"
+				:style="`padding:${props.padding_top}px 20px ${props.padding_bottom}px;`">
+				<table width="700" align="center"
+					style="max-width:700px; width:100% !important; margin:0 auto;"
+					cellpadding="0" cellspacing="0" role="presentation">
+
+					<tr>
+						<td class="pt-10 pb-15" style="padding:19px 0 20px;">
+							<table width="100%" cellpadding="0" cellspacing="0" role="presentation">
+								<tr>
+									<td>
+										<table cellpadding="0" cellspacing="0" role="presentation">
+											<tr>
+												<td class="active-i wi-25-370" align="center">
+													<a target="_blank" style="text-decoration:none;" :href="props.instagram_link">
+														<img :src="instagramSrc" width="28"
+															:style="`width:28px; font:700 16px/20px Arial, Helvetica, sans-serif; color:${t.alt_color}; vertical-align:top;`"
+															:alt="props.instagram_alt" />
+													</a>
+												</td>
+												<td width="2"></td>
+												<td class="active-i wi-25-370" align="center">
+													<a target="_blank" style="text-decoration:none;" :href="props.linkedin_link">
+														<img :src="linkedinSrc" width="28"
+															:style="`width:28px; font:700 16px/20px Arial, Helvetica, sans-serif; color:${t.alt_color}; vertical-align:top;`"
+															:alt="props.linkedin_alt" />
+													</a>
+												</td>
+												<td width="2"></td>
+												<td class="active-i wi-25-370" align="center">
+													<a target="_blank" style="text-decoration:none;" :href="props.tiktok_link">
+														<img :src="tiktokSrc" width="28"
+															:style="`width:28px; font:700 16px/20px Arial, Helvetica, sans-serif; color:${t.alt_color}; vertical-align:top;`"
+															:alt="props.tiktok_alt" />
+													</a>
+												</td>
+												<td width="2"></td>
+												<td class="active-i wi-25-370" align="center">
+													<a target="_blank" style="text-decoration:none;" :href="props.youtube_link">
+														<img :src="youtubeSrc" width="28"
+															:style="`width:28px; font:700 16px/20px Arial, Helvetica, sans-serif; color:${t.alt_color}; vertical-align:top;`"
+															:alt="props.youtube_alt" />
+													</a>
+												</td>
+												<td width="2"></td>
+												<td class="active-i wi-25-370" align="center">
+													<a target="_blank" style="text-decoration:none;" :href="props.facebook_link">
+														<img :src="facebookSrc" width="28"
+															:style="`width:28px; font:700 16px/20px Arial, Helvetica, sans-serif; color:${t.alt_color}; vertical-align:top;`"
+															:alt="props.facebook_alt" />
+													</a>
+												</td>
+											</tr>
+										</table>
+									</td>
+									<td width="10"></td>
+									<td>
+										<table width="100%" cellpadding="0" cellspacing="0" role="presentation">
+											<tr>
+												<td class="p-0" align="right" style="padding:0 3px 0 0;">
+													<table align="right" cellpadding="0" cellspacing="0" role="presentation">
+														<tr>
+															<td class="active-i wi-45-370">
+																<a target="_blank" style="text-decoration:none;" :href="props.login_link">
+																	<img :src="loginSrc" width="57"
+																		:style="`width:57px; font:700 16px/20px Arial, Helvetica, sans-serif; color:${t.alt_color}; vertical-align:top;`"
+																		:alt="props.login_alt" />
+																</a>
+															</td>
+															<td width="5"></td>
+															<td class="active-i wi-75-370">
+																<a target="_blank" style="text-decoration:none;" :href="props.getstarted_link">
+																	<img :src="props.getstarted_src" width="96"
+																		:style="`width:96px; font:700 16px/20px Arial, Helvetica, sans-serif; color:${t.alt_color}; vertical-align:top;`"
+																		:alt="props.getstarted_alt" />
+																</a>
+															</td>
+														</tr>
+													</table>
+												</td>
+											</tr>
+										</table>
+									</td>
+								</tr>
+							</table>
+						</td>
+					</tr>
+
+					<tr>
+						<td>
+							<table width="100%" cellpadding="0" cellspacing="0" role="presentation">
+								<tr>
+									<th class="tflex ta-c" align="left"
+										:style="`font:400 12px/16px Lucida Console, Monaco, monospace, RobotoMono; color:${t.meta}; text-transform:uppercase; vertical-align:top;`">
+										&copy; Programa {{ 'now' | date: '%Y' }}
+									</th>
+									<th class="tflex" width="10" height="10" style="font-size:1px; line-height:1px;"></th>
+									<th class="tflex" align="left" style="vertical-align:top;">
+										<table width="100%" cellpadding="0" cellspacing="0" role="presentation">
+											<tr>
+												<td class="p-0" align="right" style="padding:0 5px 0 0;">
+													<table class="t-c" align="right" cellpadding="0" cellspacing="0" role="presentation">
+														<tr>
+															<td class="h-u"
+																:style="`font:12px/16px Lucida Console, Monaco, monospace, RobotoMono; color:${t.meta}; text-transform:uppercase;`">
+																<a target="_blank" :style="`color:${t.meta}; text-decoration:none;`" :href="props.terms_link">Terms</a>
+															</td>
+															<td class="w-10" width="12" style="font-size:1px; line-height:1px;"></td>
+															<td class="h-u"
+																:style="`font:12px/16px Lucida Console, Monaco, monospace, RobotoMono; color:${t.meta}; text-transform:uppercase;`">
+																<a target="_blank" :style="`color:${t.meta}; text-decoration:none;`" :href="props.privacy_link">Privacy</a>
+															</td>
+															<td class="w-10" width="12" style="font-size:1px; line-height:1px;"></td>
+															<td class="h-u"
+																:style="`font:12px/16px Lucida Console, Monaco, monospace, RobotoMono; color:${t.meta}; text-transform:uppercase;`">
+																<a target="_blank" :style="`color:${t.meta}; text-decoration:none;`" :href="props.help_link">Help Centre</a>
+															</td>
+															<td class="w-10" width="12" style="font-size:1px; line-height:1px;"></td>
+															<td class="h-u"
+																:style="`font:12px/16px Lucida Console, Monaco, monospace, RobotoMono; color:${t.meta}; text-transform:uppercase;`">
+																<a :style="`color:${t.meta}; text-decoration:none;`" :href="props.unsubscribe_link">Unsubscribe</a>
+															</td>
+														</tr>
+													</table>
+												</td>
+											</tr>
+										</table>
+									</th>
+								</tr>
+							</table>
+						</td>
+					</tr>
+
+				</table>
+			</td>
+		</tr>
+	</table>
+</template>

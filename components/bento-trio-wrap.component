@@ -1,0 +1,98 @@
+<script>
+	// Bento Trio wrap (Component Tag: bento-trio-wrap)
+	// Three-level pattern: wrap → row → card.
+	// Two presets: Trio (3 cards × 1 row) and Quad (2 cards × 2 rows).
+	//
+	// KNOWN BUG: this wrap sets context key `product-theme`, but bento-trio-card
+	// reads `bento-theme`. The card's theme always falls back to 'light' regardless
+	// of this prop. Fix: change context key here to `bento-theme` (matches family naming).
+
+	export const config = {
+label: "Bento Trio",
+allowedParents: ["x-section", "x-box", "main-layout"],
+presets: [
+{
+icon: "bento",
+label: "Bento Trio",
+content: "<bento-trio-wrap><bento-trio-row><bento-trio-card #set:show_gap_before=\"false\"></bento-trio-card><bento-trio-card></bento-trio-card><bento-trio-card></bento-trio-card></bento-trio-row></bento-trio-wrap>",
+section: "Content",
+},
+{
+icon: "bento",
+label: "Bento Quad (2x2)",
+content: "<bento-trio-wrap #set:quad_layout=\"true\"><bento-trio-row><bento-trio-card #set:show_gap_before=\"false\"></bento-trio-card><bento-trio-card></bento-trio-card></bento-trio-row><bento-trio-row><bento-trio-card #set:show_gap_before=\"false\"></bento-trio-card><bento-trio-card></bento-trio-card></bento-trio-row></bento-trio-wrap>",
+section: "Content",
+},
+],
+};
+
+	export const props = Component.defineProps({
+		theme: {
+			label: "Color theme",
+			schema: Component.props.enum(["light", "dark"]).default("light"),
+			type: "select",
+			options: [
+				{ label: "Light", value: "light" },
+				{ label: "Dark",  value: "dark"  },
+			],
+		},
+		bg_override: {
+			label: "Background color (overrides theme)",
+			schema: Component.props.string().optional(),
+			type: "color",
+		},
+		padding_top: {
+			label: "Padding top (px)",
+			schema: Component.props.number().default(30),
+			type: "number",
+		},
+		padding_bottom: {
+			label: "Padding bottom (px)",
+			schema: Component.props.number().default(30),
+			type: "number",
+		},
+		quad_layout: {
+			label: "2x2 grid layout",
+			schema: Component.props.boolean().default(false),
+			type: "toggle",
+		},
+	});
+
+	export const slots = Component.defineSlots({
+		default: {
+			schema: Component.slots.children(["bento-trio-row"]),
+		},
+	});
+
+	const themes = {
+		light: { bg: "#ffffff" },
+		dark:  { bg: "#1A1916" },
+	};
+
+	const currentTheme = themes[props.theme] || themes["light"];
+	const bgColor = props.bg_override || currentTheme.bg;
+
+	Component.context.set("product-theme", props.theme);
+	Component.context.set("bento-quad", props.quad_layout ? true : false);
+</script>
+<template>
+<table class="w-100p" width="834" align="center"
+		:style="`background:${bgColor}; max-width:834px; margin:0 auto;`"
+		cellpadding="0" cellspacing="0" role="presentation">
+		<tr>
+			<td class="ptb-15 plr-15-370"
+				:class="{ 'l-gray': props.theme === 'dark' }"
+				:style="`padding:${props.padding_top}px 20px ${props.padding_bottom}px;`">
+				<table width="700" align="center"
+					style="max-width:700px; width:100% !important; margin:0 auto;"
+					cellpadding="0" cellspacing="0" role="presentation">
+					<tr>
+						<td>
+							<slot />
+						</td>
+					</tr>
+				</table>
+			</td>
+		</tr>
+	</table>
+</template>

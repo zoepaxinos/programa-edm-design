@@ -1,0 +1,142 @@
+<script>
+	export const config = {
+  label: 'Half Image Testimonial - Row',
+  allowedParents: ['serge-half-image-testimonial-wrap'],
+};
+
+	const themes = {
+		light: {
+			bg:         '#FFFFFF',
+			img_border: '#E3E3E3',
+			card_bg:    '#FCFBF9',
+			card_border:'#E3E3E3',
+			quote:      '#1A1916',
+			meta:       '#7B736C',
+			alt_color:  '#000000',
+		},
+		dark: {
+			bg:         '#1A1916',
+			img_border: 'rgba(255,255,255,0.08)',
+			card_bg:    '#2B2926',
+			card_border:'rgba(255,255,255,0.08)',
+			quote:      '#ffffff',
+			meta:       '#959493',
+			alt_color:  '#ffffff',
+		},
+	};
+
+	const ctx = Component.context.get('serge-half-image-testimonial-theme') || 'light';
+	const t = themes[ctx] || themes['light'];
+
+	export const slots = Component.defineSlots({
+		quote: {
+			schema: Component.slots.text(),
+			marks: ['bold', 'italic', 'color', 'link', 'linebreak'],
+		},
+		name: {
+			schema: Component.slots.text(),
+			marks: ['bold', 'italic', 'color', 'linebreak'],
+		},
+		studio: {
+			schema: Component.slots.text(),
+			marks: ['bold', 'italic', 'color', 'linebreak'],
+		},
+	});
+
+	export const props = Component.defineProps({
+		image_pos: {
+			label: 'Image position',
+			schema: Component.props.enum(['image_left', 'image_right']).default('image_left'),
+			type: 'toggle',
+			options: [
+				{ label: 'Left',  value: 'image_left'  },
+				{ label: 'Right', value: 'image_right' },
+			],
+		},
+		image_src: {
+			label: 'Image',
+			schema: Component.props.string().default('https://userimg-assets.customeriomail.com/images/client-env-215503/01KT1T6110CKGHB4JBA3ASHXB2.png'),
+			type: 'media',
+			accept: 'image/*',
+		},
+		image_link: {
+			label: 'Image link',
+			schema: Component.props.string().default('http://link'),
+			type: 'url',
+		},
+		image_alt: {
+			label: 'Image alt text',
+			schema: Component.props.string().default('Placeholder'),
+			type: 'text',
+		},
+	});
+
+	const cell_order = props.image_pos === 'image_left'
+		? ['image', 'gap', 'content']
+		: ['content', 'gap', 'image'];
+	let cell = '';
+</script>
+
+<template>
+	<table width="100%" cellpadding="0" cellspacing="0" role="presentation">
+		<tr>
+			<td class="ptb-10" :style="`padding:0 0 15px; background:${t.bg};`">
+				<table width="100%" cellpadding="0" cellspacing="0" role="presentation">
+					<tr class="thold">
+						<fragment #each="cell in cell_order">
+							<!-- Image cell — frame is 344x229 desktop / wi-100p × h-150 mobile -->
+							<th #if="cell === 'image'" class="thead wi-100p" width="344" align="left" style="vertical-align:top;">
+								<table width="100%" cellpadding="0" cellspacing="0">
+									<tr>
+										<td :style="`border:1px solid ${t.img_border}; border-radius:6px; overflow:hidden; line-height:0;`">
+											<a target="_blank" style="text-decoration:none;" :href="props.image_link">
+												<img :src="props.image_src" class="h-150 wi-100p" width="344" height="229"
+													:style="`display:block; width:344px; max-width:344px; height:229px; object-fit:cover; border-radius:6px; font:700 16px/20px Arial, Helvetica, sans-serif; color:${t.alt_color}; vertical-align:top;`"
+													:alt="props.image_alt" />
+											</a>
+										</td>
+									</tr>
+								</table>
+							</th>
+							<!-- Gap cell -->
+							<th #if="cell === 'gap'" class="trow" width="10" height="11" style="font-size:1px; line-height:1px;"></th>
+							<!-- Content cell -->
+							<th #if="cell === 'content'" class="tfoot" align="left" style="vertical-align:top;">
+								<table width="100%" cellpadding="0" cellspacing="0" role="presentation">
+									<tr>
+										<td class="pb-15"
+											:style="`padding:12px 11px 8px; background:${t.card_bg}; border:1px solid ${t.card_border}; border-radius:6px; overflow:hidden;`">
+											<table width="100%" cellpadding="0" cellspacing="0" role="presentation">
+												<tr>
+													<td class="h-150" height="169" valign="top">
+														<table width="100%" cellpadding="0" cellspacing="0" role="presentation">
+															<tr>
+																<td :style="`padding:0 10px 10px 0; font:16px/22px Inter, Arial, sans-serif; color:${t.quote};`">
+																	<slot name="quote">"The team at Programa is second to none. They're always there when we need them."</slot>
+																</td>
+															</tr>
+														</table>
+													</td>
+												</tr>
+												<tr>
+													<td :style="`font:700 12px/20px 'Lucida Console', Monaco, monospace; color:${t.meta}; text-transform:uppercase;`">
+														<slot name="name">Title of someone</slot>
+													</td>
+												</tr>
+												<tr>
+													<td :style="`font:12px/20px 'Lucida Console', Monaco, monospace; color:${t.meta}; text-transform:uppercase;`">
+														<slot name="studio">Interior design Studio</slot>
+													</td>
+												</tr>
+											</table>
+										</td>
+									</tr>
+								</table>
+							</th>
+						</fragment>
+					</tr>
+				</table>
+			</td>
+		</tr>
+	</table>
+</template>

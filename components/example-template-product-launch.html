@@ -1,0 +1,72 @@
+<!--
+  Example: Product launch email template
+  Used for the Product Updates campaign (~198k sends/quarter, often 50k+ per individual send).
+  Shows the full product-launch composition: hero → product imagery → bento → feature points →
+  tip → testimonials (hosts + editorial pull-quote) → secondary content + footers.
+-->
+
+<x-base>
+  <main-layout body_bg="#F0EFED">
+
+    <serge-logo theme="light"></serge-logo>
+
+    <!-- DEAD MARKUP: <buttons-section> doesn't exist in the workspace.
+         Renders as empty/invisible. Cleanup: remove from production templates. -->
+    <buttons-section></buttons-section>
+    <buttons-section></buttons-section>
+
+    <serge-simple-hero></serge-simple-hero>
+
+    <image-feature-list-block></image-feature-list-block>
+    <image-feature-list-block></image-feature-list-block>
+    <image-feature-list-block></image-feature-list-block>
+    <image-feature-list-block></image-feature-list-block>
+    <image-feature-list-block></image-feature-list-block>
+    <image-feature-list-block></image-feature-list-block>
+    <image-feature-list-block></image-feature-list-block>
+
+    <serge-display-hero></serge-display-hero>
+
+    <display-hero theme="light">
+      <fragment #slot="meta_left">SChedules</fragment>
+      <fragment #slot="heading">New one-click <br>Web Clipper</fragment>
+    </display-hero>
+
+    <image-block :full_width="false" :square_ratio="false" :show_border="false" theme="light"></image-block>
+
+    <bento-trio-wrap theme="light">
+      <bento-trio-row>
+        <bento-trio-card #set:show_gap_before="false"></bento-trio-card>
+        <bento-trio-card></bento-trio-card>
+        <bento-trio-card></bento-trio-card>
+      </bento-trio-row>
+    </bento-trio-wrap>
+
+    <feature-points-block :points_count="5" theme="light" title_font="inter">
+      <fragment #slot="button_text">Get started</fragment>
+    </feature-points-block>
+
+    <serge-tip></serge-tip>
+
+    <hosts-wrap theme="light"></hosts-wrap>
+
+    <editorial-text-block theme="light" :use_inter_title="true">
+      <fragment #slot="title">Helping designers bring projects to life</fragment>
+      <fragment #slot="body">I have literally tried EVERY interior design management program and yours is BY FAR the easiest, most thoughtfully designed. The team at Programa is second to none.</fragment>
+    </editorial-text-block>
+
+    <image-feature-list-block></image-feature-list-block>
+    <image-feature-list-block></image-feature-list-block>
+    <serge-editorial-footer></serge-editorial-footer>
+    <image-feature-list-block></image-feature-list-block>
+
+    <serge-notice-wrap>
+      <serge-notice-row image_src="https://userimg-assets.customeriomail.com/images/client-env-215503/01KT324MSQ9VFSS7RFAAK9HBBT.png">
+        <fragment #slot="title">Get started with the new Web Clipper</fragment>
+      </serge-notice-row>
+    </serge-notice-wrap>
+
+    <editorial-footer theme="light"></editorial-footer>
+
+  </main-layout>
+</x-base>

@@ -1,0 +1,226 @@
+<script>
+	export const config = {
+		label: 'Feature Card and Points',
+		allowedParents: ['x-section', 'x-box', 'main-layout'],
+		presets: [
+			{
+				label: 'Feature Card and Points',
+				content: '<image-feature-list-block></image-feature-list-block>',
+			},
+		],
+	};
+
+	export const slots = Component.defineSlots({
+		title: {
+			schema: Component.slots.text(),
+			marks: ['bold', 'italic', 'underline', 'color', 'linebreak'],
+		},
+		body: {
+			schema: Component.slots.text(),
+			marks: ['bold', 'italic', 'underline', 'color', 'link', 'linebreak'],
+		},
+		feature_1: { schema: Component.slots.text(), marks: ['bold', 'italic'] },
+		feature_2: { schema: Component.slots.text(), marks: ['bold', 'italic'] },
+		feature_3: { schema: Component.slots.text(), marks: ['bold', 'italic'] },
+		feature_4: { schema: Component.slots.text(), marks: ['bold', 'italic'] },
+		feature_5: { schema: Component.slots.text(), marks: ['bold', 'italic'] },
+		feature_6: { schema: Component.slots.text(), marks: ['bold', 'italic'] },
+		button_text: { schema: Component.slots.text(), marks: ['bold'] },
+	});
+
+	export const props = Component.defineProps({
+		theme: {
+			label: 'Color theme',
+			schema: Component.props.enum(['light', 'dark']).default('light'),
+			type: 'select',
+			options: [
+				{ label: 'Light', value: 'light' },
+				{ label: 'Dark',  value: 'dark'  },
+			],
+		},
+		image_src_light: {
+			label: 'Image (light theme)',
+			schema: Component.props.string().default(''),
+			type: 'media',
+			accept: 'image/*',
+		},
+		image_src_dark: {
+			label: 'Image (dark theme)',
+			schema: Component.props.string().default(''),
+			type: 'media',
+			accept: 'image/*',
+		},
+		image_alt: {
+			label: 'Image alt text',
+			schema: Component.props.string().default('Feature preview'),
+			type: 'text',
+		},
+		button_link: {
+			label: 'Button link',
+			schema: Component.props.string().default('https://app.programa.design/book-a-demo'),
+			type: 'url',
+		},
+		padding_top: {
+			label: 'Padding top (px)',
+			schema: Component.props.number().default(30),
+			type: 'number',
+		},
+		padding_bottom: {
+			label: 'Padding bottom (px)',
+			schema: Component.props.number().default(30),
+			type: 'number',
+		},
+	});
+
+	const themes = {
+		light: {
+			bg:         '#ffffff',
+			text:       '#1A1916',
+			btn_bg:     '#ffffff',
+			btn_border: 'rgba(0,0,0,0.12)',
+			btn_text:   '#1A1916',
+		},
+		dark: {
+			bg:         '#1A1916',
+			text:       '#ffffff',
+			btn_bg:     '#ffffff',
+			btn_border: 'rgba(0,0,0,0.12)',
+			btn_text:   '#1A1916',
+		},
+	};
+
+	const currentTheme = themes[props.theme] || themes['light'];
+	const isDark       = props.theme === 'dark';
+
+	const bgColor   = currentTheme.bg;
+	const textColor = currentTheme.text;
+	const btnBg     = currentTheme.btn_bg;
+	const btnBorder = currentTheme.btn_border;
+	const btnText   = currentTheme.btn_text;
+	const imageSrc  = isDark ? props.image_src_dark : props.image_src_light;
+</script>
+
+<template>
+<table #root class="w-100p" width="834" align="center"
+		:style="`background:${bgColor}; max-width:834px; margin:0 auto;`"
+		cellpadding="0" cellspacing="0" role="presentation">
+		<tr>
+			<td :class="{ 'l-white': props.theme === 'dark' }" class="ptb-15 plr-15-370"
+				:style="`padding:${props.padding_top}px 20px ${props.padding_bottom}px;`">
+				<table width="700" align="center"
+					style="max-width:700px; width:100% !important; margin:0 auto;"
+					cellpadding="0" cellspacing="0">
+
+					<!-- Image (locked to 700x320 aspect) -->
+					<tr>
+						<td style="padding:0 0 20px;">
+							<img :src="imageSrc" width="700" height="320" :alt="props.image_alt"
+								style="display:block; width:100%; max-width:700px; height:320px; object-fit:cover; border-radius:6px; border:1px solid rgba(0,0,0,0.08);" />
+						</td>
+					</tr>
+
+					<!-- Title -->
+					<tr>
+						<td class="fs-18 lh-26"
+							:style="`padding:0 0 12px; font:500 20px/28px Arial, Helvetica, sans-serif, Inter; color:${textColor};`">
+							<slot name="title">Bring projects to life</slot>
+						</td>
+					</tr>
+
+					<!-- Body paragraph -->
+					<tr>
+						<td class="lh-22"
+							:style="`padding:0 0 12px; font:400 16px/24px Arial, Helvetica, sans-serif, Inter; color:${textColor};`">
+							<slot name="body">I'm writing to you from Notion's San Francisco office, looking at a portrait of computing pioneer Doug Engelbart. In his 1962 paper Augmenting Human Intellect: A Conceptual Framework" so click here</slot>
+						</td>
+					</tr>
+
+					<!-- Feature list (table-based for email-client safety; Outlook doesn't do reliable <ul>) -->
+					<tr>
+						<td style="padding:0 0 20px;">
+							<table cellpadding="0" cellspacing="0" role="presentation" width="100%">
+								<tr>
+									<td valign="top" width="24"
+										:style="`padding:0 0 4px; font:400 16px/24px Arial, Helvetica, sans-serif, Inter; color:${textColor}; text-align:center;`">
+										&bull;
+									</td>
+									<td class="lh-22"
+										:style="`padding:0 0 4px; font:400 16px/24px Arial, Helvetica, sans-serif, Inter; color:${textColor};`">
+										<slot name="feature_1">Unlimited quote &amp; estimate history</slot>
+									</td>
+								</tr>
+								<tr>
+									<td valign="top" width="24"
+										:style="`padding:0 0 4px; font:400 16px/24px Arial, Helvetica, sans-serif, Inter; color:${textColor}; text-align:center;`">
+										&bull;
+									</td>
+									<td class="lh-22"
+										:style="`padding:0 0 4px; font:400 16px/24px Arial, Helvetica, sans-serif, Inter; color:${textColor};`">
+										<slot name="feature_2">Quote &amp; estimate value tracking: See the value of your pipeline</slot>
+									</td>
+								</tr>
+								<tr>
+									<td valign="top" width="24"
+										:style="`padding:0 0 4px; font:400 16px/24px Arial, Helvetica, sans-serif, Inter; color:${textColor}; text-align:center;`">
+										&bull;
+									</td>
+									<td class="lh-22"
+										:style="`padding:0 0 4px; font:400 16px/24px Arial, Helvetica, sans-serif, Inter; color:${textColor};`">
+										<slot name="feature_3">Full-insights dashboard: Performance, Response rates &amp; Benchmarking</slot>
+									</td>
+								</tr>
+								<tr>
+									<td valign="top" width="24"
+										:style="`padding:0 0 4px; font:400 16px/24px Arial, Helvetica, sans-serif, Inter; color:${textColor}; text-align:center;`">
+										&bull;
+									</td>
+									<td class="lh-22"
+										:style="`padding:0 0 4px; font:400 16px/24px Arial, Helvetica, sans-serif, Inter; color:${textColor};`">
+										<slot name="feature_4">Team workspace: Up to 4 users, task assignment and internal notes</slot>
+									</td>
+								</tr>
+								<tr>
+									<td valign="top" width="24"
+										:style="`padding:0 0 4px; font:400 16px/24px Arial, Helvetica, sans-serif, Inter; color:${textColor}; text-align:center;`">
+										&bull;
+									</td>
+									<td class="lh-22"
+										:style="`padding:0 0 4px; font:400 16px/24px Arial, Helvetica, sans-serif, Inter; color:${textColor};`">
+										<slot name="feature_5">Cross-project dashboard: All activity across every project and sales rep</slot>
+									</td>
+								</tr>
+								<tr>
+									<td valign="top" width="24"
+										:style="`font:400 16px/24px Arial, Helvetica, sans-serif, Inter; color:${textColor}; text-align:center;`">
+										&bull;
+									</td>
+									<td class="lh-22"
+										:style="`font:400 16px/24px Arial, Helvetica, sans-serif, Inter; color:${textColor};`">
+										<slot name="feature_6">Supplier directory &amp; Brand discoverability</slot>
+									</td>
+								</tr>
+							</table>
+						</td>
+					</tr>
+
+					<!-- Button -->
+					<tr>
+						<td>
+							<table cellpadding="0" cellspacing="0" role="presentation">
+								<tr>
+									<td :style="`background:${btnBg}; border:1px solid ${btnBorder}; border-radius:6px;`">
+										<a :href="props.button_link" target="_blank"
+											:style="`display:inline-block; padding:6px 12px; font:400 16px/24px Arial, Helvetica, sans-serif, Inter; color:${btnText}; text-decoration:none;`">
+											<slot name="button_text">Book a demo</slot>
+										</a>
+									</td>
+								</tr>
+							</table>
+						</td>
+					</tr>
+
+				</table>
+			</td>
+		</tr>
+	</table>
+</template>

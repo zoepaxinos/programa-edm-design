@@ -1,0 +1,134 @@
+<script>
+	// Bento Trio card — individual product/feature card.
+	// Reads `bento-theme` context for colours (NOTE: wrap currently sets `product-theme`,
+	// not `bento-theme` — known mismatch, card always falls back to 'light').
+	// Reads `bento-quad` context to switch between trio (206px) and quad (340px) widths.
+
+	export const config = {
+label: "Bento Trio Card",
+allowedParents: ["bento-trio-row"],
+};
+
+	export const slots = Component.defineSlots({
+		product_name: {
+			schema: Component.slots.text(),
+			marks: ["bold", "italic", "color", "linebreak"],
+		},
+		brand_title: {
+			schema: Component.slots.text(),
+			marks: ["bold", "italic", "color", "linebreak"],
+		},
+	});
+
+	const themes = {
+		light: {
+			product_color: "#7B736C",
+			brand_color:   "#7B736C",
+			img_alt_color: "#000000",
+		},
+		dark: {
+			product_color: "#8C8C8A",
+			brand_color:   "#8C8C8A",
+			img_alt_color: "#ffffff",
+		},
+	};
+
+	const ctx = Component.context.get("bento-theme") || "light";
+	const t = themes[ctx] || themes["light"];
+	const isQuad = Boolean(Component.context.get("bento-quad"));
+	const cardWidth = isQuad ? 340 : 206;
+	const innerMaxWidth = isQuad ? 340 : 220;
+	const imgContainerStyle = `border-radius:6px; overflow:hidden; border:1px solid rgba(0,0,0,0.08);`;
+	const imgStyle = `display:block; width:${cardWidth}px; height:${cardWidth}px; object-fit:cover; font:700 16px/20px Arial, Helvetica, sans-serif; color:${t.img_alt_color}; vertical-align:top;`;
+
+	export const props = Component.defineProps({
+		show_gap_before: {
+			label: "Gap before card",
+			schema: Component.props.boolean().default(true),
+			type: "switch",
+		},
+		image_src: {
+			label: "Image",
+			schema: Component.props.string().default("https://userimg-assets.customeriomail.com/images/client-env-215503/01KT6MGKSFJNFZ52KCB6XXTM65.png"),
+			type: "media",
+			accept: "image/*",
+		},
+		image_link: {
+			label: "Image link",
+			schema: Component.props.string().default("http://link"),
+			type: "url",
+		},
+		image_alt: {
+			label: "Image alt text",
+			schema: Component.props.string().default("Image"),
+			type: "text",
+		},
+		product_link: {
+			label: "Product link",
+			schema: Component.props.string().default("http://link"),
+			type: "url",
+		},
+	});
+</script>
+<template>
+<th #if="props.show_gap_before"
+		class="tflex" width="20" height="15"
+		style="font-size:1px; line-height:1px;"></th>
+	<th class="tflex" align="left"
+		:style="`width:${cardWidth}px; vertical-align:top;`">
+		<table class="maxw-440 t-c" width="100%"
+		:style="`max-width:${innerMaxWidth}px;`"
+		cellpadding="0" cellspacing="0" role="presentation">
+			<tr>
+				<td class="pt-15 bt-d-1">
+					<table width="100%" cellpadding="0" cellspacing="0" role="presentation">
+						<tr>
+							<td>
+								<table class="f-l w-50p" width="100%" cellpadding="0" cellspacing="0" role="presentation">
+									<tr>
+										<td class="pr-5 pb-0 wi-100p" align="center" style="padding:0 0 20px;">
+											<table width="100%" cellpadding="0" cellspacing="0">
+												<tr>
+													<td :style="imgContainerStyle">
+														<a target="_blank" style="text-decoration:none;" :href="props.image_link">
+															<img
+																:src="props.image_src"
+																:width="cardWidth"
+																:style="imgStyle"
+																:alt="props.image_alt"
+															/>
+														</a>
+													</td>
+												</tr>
+											</table>
+										</td>
+									</tr>
+								</table>
+								<table class="f-l w-50p" width="100%" cellpadding="0" cellspacing="0" role="presentation">
+									<tr>
+										<td class="pl-5">
+											<table width="100%" cellpadding="0" cellspacing="0" role="presentation">
+												<tr>
+													<td :style="`font:700 10px/15px Lucida Console, Monaco, monospace, RobotoMono500; color:${t.product_color}; text-transform:uppercase;`">
+														<a target="_blank" :style="`color:${t.product_color}; text-decoration:none;`" :href="props.product_link">
+															<slot name="product_name">Professional Presentations</slot>
+														</a>
+													</td>
+												</tr>
+												<tr>
+													<td :style="`font:400 10px/15px Lucida Console, Monaco, monospace, RobotoMono500; color:${t.brand_color}; text-transform:uppercase;`">
+														<slot name="brand_title">branded and visually stunning</slot>
+													</td>
+												</tr>
+											</table>
+										</td>
+									</tr>
+								</table>
+							</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+		</table>
+	</th>
+</template>

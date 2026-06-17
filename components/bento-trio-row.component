@@ -1,0 +1,39 @@
+<script>
+	// Bento Trio row — accepts multiple bento-trio-card children.
+	// Reads `bento-quad` context from wrap to set row width.
+
+	export const config = {
+		label: "Bento Trio Row",
+		allowedParents: ["bento-trio-wrap"],
+	};
+
+	export const props = Component.defineProps({
+		padding_bottom: {
+			label: "Padding bottom (px)",
+			schema: Component.props.number().default(15),
+			type: "number",
+		},
+	});
+
+	export const slots = Component.defineSlots({
+		default: {
+			schema: Component.slots.children(["bento-trio-card"]),
+		},
+	});
+
+	const isQuad = Boolean(Component.context.get("bento-quad"));
+	const rowStyle = isQuad ? "margin:0 auto; width:700px;" : "margin:0 auto;";
+</script>
+<template>
+<table align="center" :style="rowStyle" cellpadding="0" cellspacing="0">
+		<tr>
+			<td :style="`padding:0 0 ${props.padding_bottom}px;`">
+				<table width="100%" cellpadding="0" cellspacing="0">
+					<tr>
+						<slot />
+					</tr>
+				</table>
+			</td>
+		</tr>
+	</table>
+</template>

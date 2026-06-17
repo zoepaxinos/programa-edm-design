@@ -1,0 +1,31 @@
+<!--
+  Example: Webinar email template
+  Composition of components used for webinar invites.
+  Structure:
+    Logo → Hero → image → Webinar details (date/time/length/cost) →
+    Feature points → Tip ("can't attend the webinar?") → 2x image+feature →
+    editorial footer (legacy?) → 1x image+feature → editorial footer
+-->
+
+<x-base>
+  <main-layout body_bg="#F0EFED">
+
+    <serge-logo></serge-logo>
+    <simple-hero></simple-hero>
+    <image-block image_src="https://userimg-assets.customeriomail.com/images/client-env-215503/01KT324Q435TGVVRMN64E8P2FT.png"></image-block>
+    <serge-webinar-details></serge-webinar-details>
+    <feature-points-block></feature-points-block>
+
+    <serge-tip>
+      <fragment #slot="title">Can't attend the webinar?</fragment>
+      <fragment #slot="text">If you can't attend live, everyone who registers will receive a link to the full recording once the session concludes.</fragment>
+    </serge-tip>
+
+    <image-feature-list-block></image-feature-list-block>
+    <image-feature-list-block></image-feature-list-block>
+    <serge-editorial-footer></serge-editorial-footer>
+    <image-feature-list-block></image-feature-list-block>
+    <editorial-footer></editorial-footer>
+
+  </main-layout>
+</x-base>

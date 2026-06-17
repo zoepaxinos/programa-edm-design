@@ -1,0 +1,107 @@
+<script>
+	// Banner row (Component Tag: serge-notice-row)
+	// Repeatable card inside serge-notice-wrap. Theme INVERTED from parent
+	// (light parent → dark card, dark parent → light card) for high-contrast callout.
+
+	export const config = {
+  label: 'Banner',
+  allowedParents: ['serge-notice-wrap'],
+};
+
+	const themes = {
+		light: { card_bg: '#1A1916', text: '#ffffff', alt_color: '#ffffff' },
+		dark:  { card_bg: '#ffffff', text: '#1A1916', alt_color: '#000000' },
+	};
+
+	const ctx = Component.context.get('serge-notice-theme') || 'light';
+	const t = themes[ctx] || themes['light'];
+
+	export const slots = Component.defineSlots({
+		title: {
+			schema: Component.slots.text(),
+			marks: ['bold', 'italic', 'underline', 'color', 'linebreak'],
+		},
+	});
+
+	export const props = Component.defineProps({
+		image_pos: {
+			label: 'Image position',
+			schema: Component.props.enum(['image_left', 'image_right']).default('image_right'),
+			type: 'toggle',
+			options: [
+				{ label: 'Left',  value: 'image_left'  },
+				{ label: 'Right', value: 'image_right' },
+			],
+		},
+		image_src: {
+			label: 'Image',
+			schema: Component.props.string().default('https://userimg-assets.customeriomail.com/images/client-env-215503/01KT1T62357N4B9P550DH85PZB.jpg'),
+			type: 'media',
+			accept: 'image/*',
+		},
+		image_link: {
+			label: 'Image link',
+			schema: Component.props.string().default('http://link'),
+			type: 'url',
+		},
+		image_alt: {
+			label: 'Image alt text',
+			schema: Component.props.string().default('Upgrade to get the most out of Programa | Gain access to powerful features with a Professional account.'),
+			type: 'text',
+		},
+	});
+
+	const cell_order = props.image_pos === 'image_left'
+		? ['image', 'gap', 'content']
+		: ['content', 'gap', 'image'];
+	let cell = '';
+</script>
+
+<template>
+	<table width="100%" cellpadding="0" cellspacing="0" role="presentation">
+		<tr>
+			<td style="padding:0 0 15px;">
+				<table width="100%" cellpadding="0" cellspacing="0">
+					<tr>
+						<td :class="{ 'l-white': ctx === 'light' }"
+							:style="`background:${t.card_bg}; padding:8px; border-radius:6px; box-shadow:0 1px 2px #666666, 0 0 0 1px #18181B;`">
+							<table width="100%" cellpadding="0" cellspacing="0">
+								<tr>
+									<fragment #each="cell in cell_order">
+										<!-- Content cell -->
+										<th #if="cell === 'content'" class="tflex" align="center">
+											<table width="100%" cellpadding="0" cellspacing="0">
+												<tr>
+													<td height="196" align="center"
+														:style="`font:36px/37px 'Times New Roman', Times, serif; color:${t.text};`">
+														<slot name="title">Introducing our new&nbsp;Presentations</slot>
+													</td>
+												</tr>
+											</table>
+										</th>
+										<!-- Gap cell — spacer between content and image -->
+										<th #if="cell === 'gap'" class="tflex" width="15" height="15" style="font-size:1px; line-height:1px;"></th>
+										<!-- Image cell -->
+										<th #if="cell === 'image'" class="tflex" width="334" align="left" style="vertical-align:top;">
+											<table width="100%" cellpadding="0" cellspacing="0">
+												<tr>
+													<td class="wi-100p" align="center" style="border-radius:6px; overflow:hidden;">
+														<a :href="props.image_link" style="text-decoration:none;" target="_blank">
+															<img :src="props.image_src" width="334"
+																:style="`width:334px; font:700 16px/20px Arial, Helvetica, sans-serif; color:${t.alt_color}; vertical-align:top;`"
+																:alt="props.image_alt" />
+														</a>
+													</td>
+												</tr>
+											</table>
+										</th>
+									</fragment>
+								</tr>
+							</table>
+						</td>
+					</tr>
+				</table>
+			</td>
+		</tr>
+	</table>
+</template>

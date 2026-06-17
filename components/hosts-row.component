@@ -1,0 +1,222 @@
+<script>
+	// Hosts row — repeatable card inside hosts-wrap.
+	// Bottom section toggles between author details (default) and CTA button (show_cta=true).
+	// `RobotoMono500` and `Inter500` in font-family stacks are intentional weight triggers —
+	// see master-layout.component CSS rules `[style*="Inter500"]` and `[style*="RobotoMono500"]`.
+
+	export const config = {
+  label: 'Hosts',
+  allowedParents: ['hosts-wrap'],
+};
+
+	const themes = {
+		light: {
+			card_bg:   '#FCFBF9',
+			border:    'rgba(26,26,26,0.08)',
+			name:      '#1A1916',
+			meta:      '#7B736C',
+			alt_color: '#000000',
+		},
+		dark: {
+			card_bg:   '#2B2926',
+			border:    'rgba(255,255,255,0.08)',
+			name:      '#ffffff',
+			meta:      '#959493',
+			alt_color: '#ffffff',
+		},
+	};
+
+	const ctx = Component.context.get('hosts-theme') || 'light';
+	const t = themes[ctx] || themes['light'];
+
+	export const slots = Component.defineSlots({
+		name_top: {
+			schema: Component.slots.text(),
+			marks: ['bold', 'italic', 'color', 'linebreak'],
+		},
+		quote: {
+			schema: Component.slots.text(),
+			marks: ['bold', 'italic', 'color', 'link', 'linebreak'],
+		},
+		name_bottom: {
+			schema: Component.slots.text(),
+			marks: ['bold', 'italic', 'color', 'linebreak'],
+		},
+		author_title: {
+			schema: Component.slots.text(),
+			marks: ['bold', 'italic', 'color', 'linebreak'],
+		},
+		cta_text: {
+			schema: Component.slots.text(),
+			marks: ['bold', 'italic', 'color'],
+		},
+	});
+
+	export const props = Component.defineProps({
+		image_pos: {
+			label: 'Image position',
+			schema: Component.props.enum(['image_left', 'image_right']).default('image_right'),
+			type: 'toggle',
+			options: [
+				{ label: 'Left',  value: 'image_left'  },
+				{ label: 'Right', value: 'image_right' },
+			],
+		},
+		image_src: {
+			label: 'Image',
+			schema: Component.props.string().default('https://userimg-assets.customeriomail.com/images/client-env-215503/01KT1T610Z1QPMCEBDS8M853F9.png'),
+			type: 'media',
+			accept: 'image/*',
+		},
+		image_link: {
+			label: 'Image link',
+			schema: Component.props.string().default('http://link'),
+			type: 'url',
+		},
+		image_alt: {
+			label: 'Image alt text',
+			schema: Component.props.string().default('Placeholder'),
+			type: 'text',
+		},
+		avatar_src: {
+			label: 'Avatar image',
+			schema: Component.props.string().default('https://userimg-assets.customeriomail.com/images/client-env-215503/01KT1T6115HE70FYZ24YY8S780.png'),
+			type: 'media',
+			accept: 'image/*',
+		},
+		avatar_alt: {
+			label: 'Avatar alt text',
+			schema: Component.props.string().default('Placeholder'),
+			type: 'text',
+		},
+		show_cta: {
+			label: 'Show CTA button',
+			schema: Component.props.boolean().default(false),
+			type: 'switch',
+		},
+		cta_link: {
+			label: 'CTA link',
+			schema: Component.props.string().default('http://link'),
+			type: 'url',
+		},
+	});
+
+	const btnBg     = '#1A1916';
+	const btnColor  = '#ffffff';
+	const btnBorder = '1px solid rgba(255,255,255,0.10)';
+	const btnShadow = '0 1px 2px 0 rgba(0,0,0,0.12), 0 0.75px 0 0 rgba(255,255,255,0.4)';
+	const btnStyle  = {
+		display: 'inline-block',
+		padding: '6px 10px',
+		lineHeight: '22px',
+		background: btnBg,
+		color: btnColor,
+		fontFamily: "'Inter', sans-serif",
+		fontSize: '16px',
+		fontWeight: '400',
+		textDecoration: 'none',
+		borderRadius: '8px',
+		border: btnBorder,
+		boxShadow: btnShadow,
+	};
+
+	const cell_order = props.image_pos === 'image_left'
+		? ['image', 'gap', 'content']
+		: ['content', 'gap', 'image'];
+	let cell = '';
+</script>
+
+<template>
+	<table width="100%" cellpadding="0" cellspacing="0" role="presentation">
+		<tr>
+			<td style="padding:0 0 15px;" :height="props.show_cta ? '100%' : ''">
+				<table width="100%" cellpadding="0" cellspacing="0">
+					<tr>
+						<td :style="`background:${t.card_bg}; padding:12px; border:1px solid ${t.border}; border-radius:6px;`" :height="props.show_cta ? '100%' : ''">
+							<table width="100%" cellpadding="0" cellspacing="0">
+								<tr class="thold">
+									<fragment #each="cell in cell_order">
+										<!-- Content cell -->
+										<th #if="cell === 'content'" class="tfoot" align="center" :style="props.show_cta ? 'vertical-align:top; height:100%;' : 'vertical-align:top;'" :height="props.show_cta ? '100%' : ''">
+											<table width="100%" :height="props.show_cta ? '100%' : ''" cellpadding="0" cellspacing="0">
+												<tr>
+													<td class="h-140" :style="!props.show_cta ? 'height:175px;' : ''" valign="top">
+														<table width="100%" cellpadding="0" cellspacing="0">
+															<tr>
+																<td class="pb-5"
+																	:style="`padding:0 0 8px; font:500 14px/20px Inter, Arial, sans-serif; color:${t.name};`">
+																	<slot name="name_top">Angel Worsham</slot>
+																</td>
+															</tr>
+															<tr>
+																<td :style="`padding:0 0 10px; font:400 14px/20px Inter, Arial, sans-serif; color:${t.name};`">
+																	<slot name="quote">"I have literally tried EVERY interior design management program and yours is BY FAR the easiest, most thoughtfully designed. The team at Programa is second to none.</slot>
+															</td>
+															</tr>
+														</table>
+													</td>
+												</tr>
+												<tr #if="!props.show_cta">
+													<td>
+														<table width="100%" cellpadding="0" cellspacing="0">
+															<tr>
+																<td width="36" style="border-radius:6px; overflow:hidden;">
+																	<img :src="props.avatar_src" width="36"
+																		:style="`width:36px; font:700 16px/20px Inter, Arial, sans-serif; color:${t.alt_color}; vertical-align:top;`"
+																		:alt="props.avatar_alt" />
+																</td>
+																<td width="12"></td>
+																<td>
+																	<table width="100%" cellpadding="0" cellspacing="0">
+																		<tr>
+																			<td :style="`font:700 12px/20px 'Lucida Console', Monaco, monospace, RobotoMono500; color:${t.meta}; text-transform:uppercase;`">
+																				<slot name="name_bottom">Angel Worsham</slot>
+																			</td>
+																		</tr>
+																		<tr>
+																			<td :style="`font:12px/20px 'Lucida Console', Monaco, monospace, RobotoMono; color:${t.meta}; text-transform:uppercase;`">
+																				<slot name="author_title">GWDI</slot>
+																			</td>
+																		</tr>
+																	</table>
+																</td>
+															</tr>
+														</table>
+													</td>
+												</tr>
+												<tr #if="props.show_cta" style="height:100%;"><td height="100%" style="height:100%;font-size:1px;line-height:1px;">&nbsp;</td></tr>
+												<tr #if="props.show_cta">
+													<td style="padding-top:10px;">
+														<a :href="props.cta_link" target="_blank" :style="btnStyle">
+															<slot name="cta_text">Get started</slot>
+														</a>
+													</td>
+												</tr>
+											</table>
+										</th>
+										<!-- Gap cell — spacer between content and image -->
+										<th #if="cell === 'gap'" class="trow" width="15" height="12" style="font-size:1px; line-height:1px;"></th>
+										<!-- Image cell -->
+										<th #if="cell === 'image'" class="thead" width="328" align="left" style="vertical-align:top;">
+											<table width="100%" cellpadding="0" cellspacing="0">
+												<tr>
+													<td class="wi-100p" align="center" style="border-radius:6px; overflow:hidden;">
+														<a :href="props.image_link" style="text-decoration:none;" target="_blank">
+															<img :src="props.image_src" width="328"
+																:style="`width:328px; font:700 16px/20px Inter, Arial, sans-serif; color:${t.alt_color}; vertical-align:top;`"
+																:alt="props.image_alt" />
+														</a>
+													</td>
+												</tr>
+											</table>
+										</th>
+									</fragment>
+								</tr>
+							</table>
+						</td>
+					</tr>
+				</table>
+			</td>
+		</tr>
+	</table>
+</template>

@@ -1,0 +1,209 @@
+<script>
+	export const config = {
+		label: 'Main Layout',
+	};
+
+	export const props = Component.defineProps({
+		body_bg: {
+			label: "Body background",
+			schema: Component.props.string().default("#F0F0F0"),
+			type: "text",
+		},
+		previewText: {
+			label: "Preview text",
+			schema: Component.props.string().default("Preview text"),
+			type: "text",
+		},
+	});
+
+	export const slots = Component.defineSlots({
+	default: {
+		schema: Component.slots.any(),
+	}
+});
+</script>
+<template>
+<x-head>
+		<!--[if gte mso 9]><xml><o:OfficeDocumentSettings><o:AllowPNG/><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml><![endif]-->
+		<title>Programa</title>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link href="https://fonts.googleapis.com/css?family=Inter:400,400i,500,500i,600,600i,700,700i,900,900i|Roboto+Mono:400,400i,500,500i,600,600i,700,700i" rel="stylesheet" />
+		<style type="text/css">
+			@font-face {
+				font-family: "NeueHaasDisplayRoman";
+				src: url(https://23428119.fs1.hubspotusercontent-na1.net/hubfs/23428119/NHaasGroteskTXPro-55Rg.otf) format("opentype");
+				font-weight: 500;
+				font-style: normal;
+			}
+			a{
+				outline:none;
+				color:#7B736C;
+				text-decoration:underline;
+			}
+			.h-u a{text-decoration:none;}
+			.h-u a:hover{text-decoration:underline!important;}
+			a[x-apple-data-detectors]{color:inherit!important; text-decoration:none!important;}
+			a[href^="tel"]:hover{text-decoration:none!important;}
+			.active-i a:hover,
+			.active-t td:hover{opacity:0.8;}
+			.active-i a,
+			.active-t td{transition:all 0.3s ease;}
+			a img{border:none;}
+			b, strong{font-weight:700;}
+			p{margin:0;}
+			th{padding:0;}
+			table td{mso-line-height-rule:exactly;}
+			.ns span, .ns a{color:inherit!important; text-decoration:none!important; border:none!important;}
+			[style*="HelveticaNeue"]{font-family:'Helvetica Neue', Helvetica, Arial, sans-serif !important}
+			[style*="NeueHaasDisplayRoman"]{font-family:'NeueHaasDisplayRoman', 'Helvetica Neue', Helvetica, Arial, sans-serif !important}
+			[style*="Inter"]{font-family:'Inter', Arial, Helvetica, sans-serif !important}
+			[style*="Inter500"]{font-weight:500!important;}
+			[style*="RobotoMono"]{font-family:'Roboto Mono', Arial, Helvetica, sans-serif !important}
+			[style*="RobotoMono500"]{font-weight:500!important;}
+			ul{margin:0; padding:0 0 0 26px}
+			ul li{margin:0}
+			#emailBody #emailWrapper [x-apple-data-detectors]{color:inherit!important;text-decoration:inherit!important;}
+			.l-white a{color:#fff!important;}
+			.l-dark a{color:#000!important;}
+			.l-gray a{color:#8C8C8A;}
+			:root{color-scheme:light;}
+			@media only screen and (max-width:851px) {
+				.w-50p{width:50%!important;}
+				.w-100p{width:100%!important;}
+				.w-a{width:auto!important;}
+				.w-2p{width:2% !important;}
+				.w-32p{width:32% !important;}
+				.w-7{width:7px!important;}
+				.w-8{width:8px!important;}
+				.w-10{width:10px!important;}
+				.w-15{width:15px!important;}
+				.w-130{width:130px!important;}
+				.w-135{width:135px!important;}
+				.h-107{height:107px!important;}
+				.h-150{height:150px!important;}
+				.h-200{height:200px!important;}
+				.t-c{float:none!important; margin:0 auto!important;}
+				.tflex{display:block!important; width:100%!important;}
+				.thold{display:table!important;width:100%!important;}
+				.thead{display:table-header-group!important; width:100%!important;}
+				.trow{display:table-row!important; width:100%!important;}
+				.tfoot{display:table-footer-group!important; width:100%!important;}
+				.ta-c{text-align:center!important;}
+				.hm{display:none!important;width:0!important;height:0!important;padding:0!important;font-size:0!important;line-height:0!important;}
+				.wi-100p img{width:100%!important;height:auto!important;}
+				.wi-25 img{width:25px!important;height:auto!important;}
+				.wi-75 img{width:75px!important;height:auto!important;}
+				.wi-85 img{width:85px!important;height:auto!important;}
+				.wi-100 img{width:100px!important;height:auto!important;}
+				.wi-110 img{width:110px!important;height:auto!important;}
+				.wi-122 img{width:122px!important; height:auto!important;}
+				.wi-141 img{width:141px!important;height:auto!important;}
+				.wi-144 img{width:144px!important; height:auto!important;}
+				.wi-155 img{width:155px!important; height:auto!important;}
+				.hi-30 img{height:30px!important;}
+				.p-0{padding:0!important;}
+				.plr-0{padding-left:0!important;padding-right:0!important;}
+				.plr-5{padding-left:5px!important;padding-right:5px!important;}
+				.plr-15{padding-left:15px!important;padding-right:15px!important;}
+				.plr-20{padding-left:20px!important;padding-right:20px!important;}
+				.ptb-10{padding-top:10px!important;padding-bottom:10px!important;}
+				.ptb-15{padding-top:15px!important;padding-bottom:15px!important;}
+				.ptb-20{padding-top:20px!important;padding-bottom:20px!important;}
+				.ptb-25{padding-top:25px!important;padding-bottom:25px!important;}
+				.ptb-30{padding-top:30px!important;padding-bottom:30px!important;}
+				.pt-5{padding-top:5px!important;}
+				.pt-10{padding-top:10px!important;}
+				.pt-15{padding-top:15px!important;}
+				.pt-20{padding-top:20px!important;}
+				.pt-25{padding-top:25px!important;}
+				.pt-30{padding-top:30px!important;}
+				.pr-5{padding-right:5px!important;}
+				.pb-0{padding-bottom:0!important;}
+				.pb-5{padding-bottom:5px!important;}
+				.pb-10{padding-bottom:10px!important;}
+				.pb-15{padding-bottom:15px!important;}
+				.pb-20{padding-bottom:20px!important;}
+				.pb-25{padding-bottom:25px!important;}
+				.pb-30{padding-bottom:30px!important;}
+				.pl-5{padding-left:5px!important;}
+				.fs-8{font-size:8px!important;}
+				.fs-9{font-size:9px!important;}
+				.fs-10{font-size:10px!important;}
+				.fs-12{font-size:12px!important;}
+				.fs-14{font-size:14px!important;}
+				.fs-16{font-size:16px!important;}
+				.fs-17{font-size:17px!important;}
+				.fs-18{font-size:18px!important;}
+				.fs-20{font-size:20px!important;}
+				.fs-22{font-size:22px!important;}
+				.fs-23{font-size:23px!important;}
+				.fs-36{font-size:36px!important;}
+				.fs-44{font-size:44px!important;}
+				.fs-45{font-size:45px!important;}
+				.lh-13{line-height:13px!important;}
+				.lh-16{line-height:16px!important;}
+				.lh-21{line-height:21px!important;}
+				.lh-20{line-height:20px!important;}
+				.lh-22{line-height:22px!important;}
+				.lh-23{line-height:23px!important;}
+				.lh-24{line-height:24px!important;}
+				.lh-25{line-height:25px!important;}
+				.lh-27{line-height:27px!important;}
+				.lh-28{line-height:28px!important;}
+				.lh-37{line-height:37px!important;}
+				.lh-45{line-height:45px!important;}
+				.lh-48{line-height:48px!important;}
+				.ta-l{text-align:left!important;}
+				.w-176{width:176px!important;}
+				.wi-152 img{width:152px!important;height:auto!important;}
+				.wi-156 img{width:156px!important;height:auto!important;}
+				.h-140{height:140px!important;}
+				.maxw-327{max-width:327px!important;}
+				.maxw-340{max-width:340px!important;}
+				.maxw-410{max-width:410px!important;}
+				.maxw-440{max-width:440px!important;}
+				.f-l{float:left!important;}
+				.bb-c{border-bottom:2px solid #EAEAEA!important;}
+				.bb-c-1{border-bottom:1px solid #EAEAEA!important;}
+				.bt-d-1{border-top:1px dashed #EEECE6!important;}
+				.b-r-n{border-right:none!important;}
+				.ul-m ul{padding:0 0 0 20px!important;}
+				.ls-0m3p{letter-spacing:.3px!important;}
+				.ls-m02p{letter-spacing:-0.2px!important;}
+			}
+			@media only screen and (max-width:370px) {
+				.plr-5-370{padding-left:5px!important;padding-right:5px!important;}
+				.plr-10-370{padding-left:10px!important;padding-right:10px!important;}
+				.plr-15-370{padding-left:15px!important;padding-right:15px!important;}
+				.wi-25-370 img{width:25px!important; height:auto!important;}
+				.wi-45-370 img{width:45px!important; height:auto!important;}
+				.wi-75-370 img{width:75px!important; height:auto!important;}
+			}
+			@media (prefers-dark-interface) {body{-apple-color-filter:none;}}
+		</style>
+		<style type="text/css">
+			@import url(https://fonts.googleapis.com/css?family=Inter:400,400i,500,500i,600,600i,700,700i,900,900i|Roboto+Mono:400,400i,500,500i,600,600i,700,700i);
+		</style>
+	</x-head>
+
+	<table id="emailWrapper" width="100%" cellspacing="0" cellpadding="0"
+		:style="`background:${props.body_bg}; min-width:320px;`">
+		<!-- Preview text -->
+		<tr>
+			<td style="display:none; font-size:0; line-height:0; max-height:0; overflow:hidden;">
+				${props.previewText}
+				&#8291; &#8291; &#8291; &#8291; &#8291; &#8291; &#8291; &#8291; &#8291; &#8291;
+				&#8291; &#8291; &#8291; &#8291; &#8291; &#8291; &#8291; &#8291; &#8291; &#8291;
+				&#8291; &#8291; &#8291; &#8291; &#8291; &#8291; &#8291; &#8291; &#8291; &#8291;
+				&#8291; &#8291; &#8291; &#8291; &#8291; &#8291; &#8291; &#8291; &#8291; &#8291;
+				&#8291; &#8291; &#8291; &#8291; &#8291; &#8291; &#8291; &#8291; &#8291; &#8291;
+			</td>
+		</tr>
+		<tr>
+			<td class="p-0" style="padding:30px 0;">
+				<slot />
+			</td>
+		</tr>
+	</table>
+</template>

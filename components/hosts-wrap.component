@@ -1,0 +1,78 @@
+<script>
+	// NOTE: presets.content has a malformed HTML string (missing closing
+	// </hosts-row> tags). Preserved as-is to match production. If Pax wants
+	// to fix it, change to:
+	// content: '<hosts-wrap><hosts-row></hosts-row><hosts-row></hosts-row></hosts-wrap>'
+
+	export const config = {
+  label: 'Hosts',
+  allowedParents: ['x-section', 'x-box', 'main-layout'],
+  presets: [
+    {
+      icon: 'person_2',
+      label: 'Hosts',
+      content: '<hosts-wrap><hosts-row><hosts-row></hosts-wrap>',
+      section: 'Testimonial',
+    },
+  ],
+};
+
+	export const slots = Component.defineSlots({
+		default: {
+			schema: Component.slots.children(['hosts-row']),
+		},
+	});
+
+	export const props = Component.defineProps({
+		theme: {
+			label: 'Color theme',
+			schema: Component.props.enum(['light', 'dark']).default('light'),
+			type: 'select',
+			options: [
+				{ label: 'Light', value: 'light' },
+				{ label: 'Dark',  value: 'dark'  },
+			],
+		},
+		padding_top: {
+			label: 'Padding top (px)',
+			schema: Component.props.number().default(30),
+			type: 'number',
+		},
+		padding_bottom: {
+			label: 'Padding bottom (px)',
+			schema: Component.props.number().default(15),
+			type: 'number',
+		},
+	});
+
+	const themes = {
+		light: { bg: '#ffffff' },
+		dark:  { bg: '#1A1916' },
+	};
+
+	const currentTheme = themes[props.theme] || themes['light'];
+	const bgColor = currentTheme.bg;
+
+	Component.context.set('hosts-theme', props.theme);
+</script>
+
+<template>
+<table class="w-100p" width="834" align="center"
+		:style="`background:${bgColor}; max-width:834px; margin:0 auto;`"
+		cellpadding="0" cellspacing="0" role="presentation">
+		<tr>
+			<td :class="{ 'l-white': props.theme === 'dark' }" class="pt-15 pb-0 plr-15-370"
+				:style="`padding:${props.padding_top}px 20px ${props.padding_bottom}px;`">
+				<table class="maxw-340 t-c" width="700" align="center"
+					style="max-width:700px; width:100% !important; margin:0 auto;"
+					cellpadding="0" cellspacing="0">
+					<tr>
+						<td>
+							<slot />
+						</td>
+					</tr>
+				</table>
+			</td>
+		</tr>
+	</table>
+</template>

@@ -1,0 +1,88 @@
+<script>
+	export const config = {
+  label: 'Logo',
+  allowedParents: ['x-section', 'x-box', 'main-layout'],
+  presets: [
+    {
+      icon: 'badge',
+      label: 'Logo',
+      content: '<serge-logo></serge-logo>',
+      section: 'Hero',
+    },
+  ],
+};
+
+	export const props = Component.defineProps({
+		theme: {
+			label: 'Color theme',
+			schema: Component.props.enum(['light', 'dark']).default('light'),
+			type: 'select',
+			options: [
+				{ label: 'Light', value: 'light' },
+				{ label: 'Dark',  value: 'dark'  },
+			],
+		},
+		logo_src_light: {
+			label: 'Logo image (Light theme)',
+			schema: Component.props.string().default('https://userimg-assets.customeriomail.com/images/client-env-215503/01KT1T61DV5NN1C21ZQ56FP8FP.png'),
+			type: 'media',
+			accept: 'image/*',
+		},
+		logo_src_dark: {
+			label: 'Logo image (Dark theme)',
+			schema: Component.props.string().default('https://userimg-assets.customeriomail.com/images/client-env-215503/01KT1T6110C2W0AJD7A24P24AS.png'),
+			type: 'media',
+			accept: 'image/*',
+		},
+		logo_link: {
+			label: 'Logo link',
+			schema: Component.props.string().default('https://programa.design/'),
+			type: 'url',
+		},
+		logo_alt: {
+			label: 'Logo alt text',
+			schema: Component.props.string().default('Programa'),
+			type: 'text',
+		},
+		logo_width: {
+			label: 'Logo width (px)',
+			schema: Component.props.number().default(131),
+			type: 'number',
+		},
+	});
+
+	const themes = {
+		light: { bg: '#ffffff', alt_color: '#000000' },
+		dark:  { bg: '#1A1916', alt_color: '#ffffff' },
+	};
+
+	const currentTheme = themes[props.theme] || themes['light'];
+	const bgColor  = currentTheme.bg;
+	const altColor = currentTheme.alt_color;
+	const logoSrc  = props.theme === 'dark' ? props.logo_src_dark : props.logo_src_light;
+</script>
+
+<template>
+<table class="w-100p" width="834" align="center"
+		:style="`background:${bgColor}; max-width:834px; margin:0 auto;`"
+		cellpadding="0" cellspacing="0" role="presentation">
+		<tr>
+			<td :class="{ 'l-white': props.theme === 'dark' }" class="pt-30 pb-15 plr-15-370" style="padding:30px 20px;">
+				<table width="700" align="center"
+					style="max-width:700px; width:100% !important; margin:0 auto;"
+					cellpadding="0" cellspacing="0">
+					<tr>
+						<td class="wi-141">
+							<a style="text-decoration:none;" :href="props.logo_link" target="_blank">
+								<img :src="logoSrc"
+									:width="props.logo_width"
+									:style="`width:${props.logo_width}px; font:bold 16px/20px Arial, Helvetica, sans-serif; color:${altColor}; vertical-align:top;`"
+									:alt="props.logo_alt" />
+							</a>
+						</td>
+					</tr>
+				</table>
+			</td>
+		</tr>
+	</table>
+</template>
