@@ -140,7 +140,7 @@
 										<th #if="cell === 'content'" class="tfoot" align="center" :style="props.show_cta ? 'vertical-align:top; height:100%;' : 'vertical-align:top;'" :height="props.show_cta ? '100%' : ''">
 											<table width="100%" :height="props.show_cta ? '100%' : ''" cellpadding="0" cellspacing="0">
 												<tr>
-													<td class="h-140" :style="!props.show_cta ? 'height:175px;' : ''" valign="top">
+													<td class="h-140" :style="props.show_cta ? 'height:1px;' : 'height:175px;'" valign="top">
 														<table width="100%" cellpadding="0" cellspacing="0">
 															<tr>
 																<td class="pb-5"
@@ -186,7 +186,7 @@
 												</tr>
 												<tr #if="props.show_cta" style="height:100%;"><td height="100%" style="height:100%;font-size:1px;line-height:1px;">&nbsp;</td></tr>
 												<tr #if="props.show_cta">
-													<td style="padding-top:10px;">
+													<td valign="bottom" style="padding-top:10px;">
 														<a :href="props.cta_link" target="_blank" :style="btnStyle">
 															<slot name="cta_text">Get started</slot>
 														</a>

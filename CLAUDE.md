@@ -19,6 +19,10 @@ When asked to build a new component, read these in order:
 5. `components/` — every existing component as a reference. Use these as templates for new builds.
 6. `components/example-template-*.html` — six real-world template compositions showing how the library composes together.
 
+When asked to read, edit, or update an actual Customer.io broadcast / draft / campaign:
+
+7. `docs/06-cio-mcp-setup.md` — how Claude pairs with Customer.io's MCP server. The repo gives you the component conventions; the MCP gives you read/write access to the actual CIO data. You need both.
+
 ## How to build a new component
 
 1. **Read the brief.** Marketer will typically point at a Figma node and describe the intent.
@@ -152,6 +156,17 @@ Some components exist in **both** a `serge-` prefixed legacy version AND a non-p
 - `<editorial-footer>` AND `<serge-editorial-footer>`
 
 Templates sometimes use both. Treat the non-prefixed versions as the canonical current ones. Cleanup is a Sergey conversation, not a Claude Code one.
+
+## Editing Customer.io data — pair this repo with the CIO MCP server
+
+If the user asks you to read/edit an actual broadcast, draft, or campaign in Customer.io (not just build a new component), you need:
+
+- **This repo** for component conventions (so you know what valid markup looks like)
+- **Customer.io's MCP server** for access to the actual CIO workspace (so you can read/write the data)
+
+Without the MCP, you can only produce paste-ready component code — you can't apply it to a real CIO broadcast. Without this repo, the MCP gives you raw access but you'd be guessing at the right markup shape (a real failure mode — see `docs/06-cio-mcp-setup.md` for an example).
+
+If you find yourself reasoning about `body_json`, `bodySource`, `envelopeDetails`, or other CIO-internal field names, the user likely has the MCP installed already. Confirm by asking what tools you have access to, and if the MCP is connected, use it. If they ask about installing the MCP, point them at `docs/06-cio-mcp-setup.md`.
 
 ## What's in `components/`
 

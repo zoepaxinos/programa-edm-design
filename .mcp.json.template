@@ -1,0 +1,15 @@
+{
+  "_README": "Template for Claude Desktop / Claude Code MCP config. Copy this file to your Claude config location (see docs/06-cio-mcp-setup.md for the path on your OS), rename to claude_desktop_config.json (or merge with your existing config), and replace the placeholder values. DO NOT commit a filled-in version of this file to a public repo — it will contain your Customer.io API credentials.",
+
+  "mcpServers": {
+    "customer-io": {
+      "command": "npx",
+      "args": ["-y", "@customer-io/mcp-server"],
+      "env": {
+        "CUSTOMER_IO_API_KEY": "REPLACE_WITH_YOUR_CIO_API_KEY",
+        "CUSTOMER_IO_WORKSPACE_ID": "REPLACE_WITH_YOUR_WORKSPACE_ID",
+        "CUSTOMER_IO_REGION": "us"
+      }
+    }
+  }
+}

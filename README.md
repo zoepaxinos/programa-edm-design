@@ -109,6 +109,8 @@ Real-world compositions of components into full email templates. Use these to un
 - `docs/03-cio-syntax.md` — Customer.io Design Studio directive cheatsheet + full utility class list + definition vs usage syntax.
 - `docs/04-known-issues.md` — every bug encountered and the fix that worked.
 - `docs/05-new-component-brief.md` — template for briefing a new component build.
+- `docs/06-cio-mcp-setup.md` — how to pair this repo with Customer.io's MCP server so Claude can read/write actual CIO broadcasts.
+- `.mcp.json.template` — sample Claude Desktop / Claude Code config for the CIO MCP server (no real credentials).
 
 ## Known dead markup in templates
 
