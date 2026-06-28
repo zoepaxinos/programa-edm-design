@@ -1,4 +1,21 @@
 <script>
+	// ============================================================
+	// BANNER-WRAP — high-contrast call-out wrapper. Used rarely.
+	//
+	// Pairs with <banner-row> child(ren).
+	//
+	// USE FOR:
+	// - A new feature
+	// - A new editorial piece / piece of content
+	//
+	// THEME INVERSION: light parent → dark card, dark parent → light card.
+	// Designed to jump out from surrounding content.
+	//
+	// Wrap sets the shared theme context; <banner-row> renders the actual card.
+	//
+	// See docs/07-composition-patterns.md for the email composition pattern.
+	// ============================================================
+
 	// Banner wrap (Component Tag: serge-notice-wrap)
 	// Wrapper for repeatable banner notice cards. Sets theme + padding, broadcasts theme via context.
 

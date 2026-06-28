@@ -1,4 +1,24 @@
 <script>
+	// ============================================================
+	// TIP — soft callout card.
+	//
+	// USE FOR:
+	// - Questions ("Got a question? Reply to this email...")
+	// - "Need help?" prompts
+	// - Pro tips / supplementary advice
+	//
+	// PLACEMENT: usually near the bottom of the email, before the footer. Acts
+	// as a soft secondary moment after the main content has been delivered.
+	//
+	// Visually distinct via the accent bar + card background, so it reads as a
+	// sidebar/aside rather than primary content.
+	//
+	// OPTIONAL — only include if the callout adds real value. Don't pad every
+	// email with a tip.
+	//
+	// See docs/07-composition-patterns.md for the email composition pattern.
+	// ============================================================
+
 	export const config = {
   label: 'Tip',
   allowedParents: ['x-section', 'x-box', 'main-layout'],

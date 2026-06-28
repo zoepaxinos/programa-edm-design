@@ -13,15 +13,21 @@ Marketers paste these into the Customer.io code editor to register them, then dr
 When asked to build a new component, read these in order:
 
 1. `docs/01-build-process.md` — the nine-step process and hard rules
-2. `docs/02-design-tokens.md` — brand colours, fonts, spacing, button styles
+2. `docs/02-design-tokens.md` — brand colours, fonts, spacing, button styles, category-pill palettes, Figma image specs
 3. `docs/03-cio-syntax.md` — directive cheatsheet, slot/prop syntax, full utility class list, insertion vs definition syntax
 4. `docs/04-known-issues.md` — every bug encountered during the build-out and its fix
-5. `components/` — every existing component as a reference. Use these as templates for new builds.
-6. `components/example-template-*.html` — six real-world template compositions showing how the library composes together.
+5. `docs/07-composition-patterns.md` — how components are sequenced into full emails. The canonical pattern + email-type variations
+6. `components/` — every existing component as a reference. **Each `.component` file starts with a header comment block that describes what the block is for, when to use it, and how it relates to sibling blocks.** Read the header before reusing.
+7. `components/example-template-*.html` — six real-world template compositions showing how the library composes together.
+
+When asked to build a new full email (not a component, but a composition of existing components):
+
+- Start with `docs/07-composition-patterns.md` to pick the right sequence.
+- Open the matching `components/example-template-*.html` and start from there — don't build from scratch.
 
 When asked to read, edit, or update an actual Customer.io broadcast / draft / campaign:
 
-7. `docs/06-cio-mcp-setup.md` — how Claude pairs with Customer.io's MCP server. The repo gives you the component conventions; the MCP gives you read/write access to the actual CIO data. You need both.
+8. `docs/06-cio-mcp-setup.md` — how Claude pairs with Customer.io's MCP server. The repo gives you the component conventions; the MCP gives you read/write access to the actual CIO data. You need both.
 
 ## How to build a new component
 

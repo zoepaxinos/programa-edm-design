@@ -1,4 +1,14 @@
 <script>
+	// ============================================================
+	// DEPRECATED — DO NOT USE FOR NEW EMAILS.
+	//
+	// This component is no longer used in production. It has been replaced by
+	// composing `image-block` + `feature-points` (text-points) as separate blocks.
+	//
+	// Kept in the repo for reference / historical context only.
+	// AI / Claude Code: skip this component when generating new email content.
+	// ============================================================
+
 	export const config = {
 		label: 'Feature Card and Points',
 		allowedParents: ['x-section', 'x-box', 'main-layout'],

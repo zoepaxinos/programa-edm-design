@@ -1,4 +1,22 @@
 <script>
+// ============================================================
+// DISPLAY-HERO — editorial / newsletter hero.
+//
+// Used for newsletters and editorial content: Weekly Update, Office Hours,
+// What's New. Sits below the logo (which should be centred for these emails).
+//
+// STRUCTURE:
+// - Eyebrow 1 → category (e.g. "Office Hours", "What's New", "Weekly")
+// - Eyebrow 2 → date in "Month Year" format (e.g. "May 2026")
+// - Headline → 82px Times serif, centred, below both eyebrows
+//
+// SISTER HEROES:
+// - simple-hero → use for most other emails
+// - image-hero  → use for promotional / attention-grabbing emails
+//
+// See docs/07-composition-patterns.md for the email composition pattern.
+// ============================================================
+
 export const config = {
   label: 'Hero Editorial',
   allowedParents: ['x-section', 'x-box', 'main-layout'],

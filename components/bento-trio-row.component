@@ -1,4 +1,13 @@
 <script>
+	// ============================================================
+	// BENTO-TRIO-ROW — row container inside <bento-trio-wrap>.
+	//
+	// Arranges <bento-trio-card> children. Layout (3-across or 2×2) is
+	// determined by the wrap's preset.
+	//
+	// See docs/07-composition-patterns.md for the email composition pattern.
+	// ============================================================
+
 	// Bento Trio row — accepts multiple bento-trio-card children.
 	// Reads `bento-quad` context from wrap to set row width.
 

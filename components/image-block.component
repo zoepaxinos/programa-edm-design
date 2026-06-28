@@ -1,4 +1,23 @@
 <script>
+// ============================================================
+// IMAGE-BLOCK — standalone image.
+//
+// Typical placement: directly after the hero, before the primary copy. Gives
+// the email visual context. Can also appear as a secondary content block
+// later in the email.
+//
+// COMMON SETTINGS:
+// - show_border  → true (the standard look)
+// - full_width   → reserved for full-bleed hero-style images (834px)
+// - square_ratio → 1:1 special case
+//
+// IMAGE ALT TEXT: usually omitted. If set, repeat the surrounding headline.
+// For per-block image dimensions, see the Figma file linked in
+// docs/02-design-tokens.md.
+//
+// See docs/07-composition-patterns.md for the email composition pattern.
+// ============================================================
+
 // Image Block (Component Tag: image-block)
 // Standalone image with configurable width / aspect / radius / border.
 // Sibling to image-hero — same effective-width and hidden-prop patterns.

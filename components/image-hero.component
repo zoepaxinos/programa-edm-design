@@ -1,4 +1,25 @@
 <script>
+	// ============================================================
+	// IMAGE-HERO — promotional / attention-grabbing hero.
+	//
+	// Full-bleed image background with a soft dark overlay (so text stays
+	// readable). Eyebrow + centred serif title overlay.
+	//
+	// Used for emails wanting visual impact: promotions, launches, editorial
+	// spotlights, sometimes editorial emails that hero an image.
+	//
+	// KEY TOGGLES:
+	// - full_width    → bleed edge-to-edge (834px instead of 700px content width)
+	// - show_eyebrow  → eyebrow on/off
+	// - overlay opacity slider for readability tuning
+	//
+	// SISTER HEROES:
+	// - simple-hero  → use for most other emails
+	// - display-hero → use for newsletter / editorial emails
+	//
+	// See docs/07-composition-patterns.md for the email composition pattern.
+	// ============================================================
+
 	// Image Hero (Component Tag: image-hero)
 	// Full-bleed image with overlay + centered eyebrow + serif title.
 	// Used in offer / win-back / promotional emails as a high-impact banner.

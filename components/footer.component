@@ -1,4 +1,20 @@
 <script>
+	// ============================================================
+	// FOOTER-NEW — the default footer. Last block on every email.
+	//
+	// Used as the LAST block on ~95%+ of emails in <main-layout>, including
+	// most editorial emails.
+	//
+	// CONTAINS: 5 social icon buttons, image-based Login + Get started CTAs,
+	// copyright + legal links row.
+	//
+	// SISTER BLOCK: editorial-footer — reserved for "Made with Programa"
+	// customer-feature content and one-off promotional emails. When in doubt,
+	// use this footer (footer-new), not editorial-footer.
+	//
+	// See docs/07-composition-patterns.md for the email composition pattern.
+	// ============================================================
+
 	export const config = {
 		label: 'Footer New',
 		allowedParents: ['x-section', 'x-box', 'main-layout'],
