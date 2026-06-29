@@ -1,4 +1,20 @@
 <script>
+	// ============================================================
+	// LOGO — first block on every email.
+	//
+	// Always placed at the top of every email, directly inside <main-layout>.
+	//
+	// ALIGNMENT VARIANTS:
+	// - Default — left-aligned. Used on most emails.
+	// - Centred — used on newsletter emails (Weekly Update, Office Hours) and
+	//   "What's New" emails. Signals editorial / newsletter-style content.
+	//
+	// Light/dark variants follow the email theme. Dark theme is reserved for
+	// editorial emails (Made with Programa, customer studio features).
+	//
+	// See docs/07-composition-patterns.md for the email composition pattern.
+	// ============================================================
+
 	export const config = {
   label: 'Logo',
   allowedParents: ['x-section', 'x-box', 'main-layout'],

@@ -1,4 +1,24 @@
 <script>
+	// ============================================================
+	// TWO-PRODUCTS-AND-DETAILS-ROW — two product cards side-by-side.
+	// Child of <two-products-and-details-wrap>.
+	//
+	// Each card displays:
+	// - 1:1 image of the product on a plain background
+	// - Product name (card_X_text_01)
+	// - Brand        (card_X_text_02)
+	// - Price        (card_X_text_03) — fallback to material if price unavailable
+	// - Variants     (card_X_text_04) — e.g. "7 variants"
+	//
+	// CANONICAL SLOT MAPPING:
+	//   card_X_text_01 → Product name (e.g. "Explorer 5 Dining Table")
+	//   card_X_text_02 → Brand        (e.g. "BD Barcelona Design")
+	//   card_X_text_03 → Price        (e.g. "$13,445") OR material if no price
+	//   card_X_text_04 → Variants     (e.g. "7 variants")
+	//
+	// See docs/07-composition-patterns.md for the email composition pattern.
+	// ============================================================
+
 	// Two Products Details row (Component Tag: two-products-and-details-row)
 	// Repeatable row inside two-products-and-details-wrap. Renders 2 product cards
 	// side-by-side (stacks on mobile via `tflex` class).

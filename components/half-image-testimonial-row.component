@@ -1,4 +1,24 @@
 <script>
+	// ============================================================
+	// HALF-IMAGE-TESTIMONIAL-ROW — 50/50 image + testimonial card.
+	// Child of <half-image-testimonial-wrap>.
+	//
+	// LAYOUT:
+	// - One half → image (designer being quoted OR interior shot from their work)
+	// - Other half → content stack:
+	//   - Quote (from the designer)
+	//   - Designer name
+	//   - Location OR studio name
+	//
+	// Image position toggleable (left or right).
+	//
+	// SISTER BLOCK: hosts-row — use that when the QUOTE is the centrepiece and
+	// the image is supporting context. Use this block when the IMAGE is doing
+	// equal emotional work alongside the quote.
+	//
+	// See docs/07-composition-patterns.md for the email composition pattern.
+	// ============================================================
+
 	export const config = {
   label: 'Half Image Testimonial - Row',
   allowedParents: ['serge-half-image-testimonial-wrap'],

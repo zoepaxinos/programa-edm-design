@@ -1,4 +1,19 @@
 <script>
+	// ============================================================
+	// HALF-IMAGE-TESTIMONIAL-WRAP — 50/50 image + testimonial wrapper.
+	//
+	// Pairs with <half-image-testimonial-row> child(ren). Wrap sets the shared
+	// theme context.
+	//
+	// USE FOR: testimonials where the IMAGE is doing emotional/contextual work
+	// alongside the quote — e.g. the designer's studio is visually striking.
+	//
+	// SISTER PATTERN: hosts-wrap — use that when the QUOTE is the centrepiece
+	// and the image is supporting context (smaller image, larger card).
+	//
+	// See docs/07-composition-patterns.md for the email composition pattern.
+	// ============================================================
+
 	export const config = {
 label: "Half Image Testimonial",
 allowedParents: ["x-section", "x-box", "main-layout"],

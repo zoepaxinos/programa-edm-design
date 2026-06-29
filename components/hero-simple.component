@@ -1,4 +1,32 @@
 <script>
+	// ============================================================
+	// SIMPLE-HERO — most common hero. Block 2 in the composition pattern.
+	//
+	// Structure: small category tag pill OR mono-caps tag, serif headline, byline.
+	//
+	// TAG FONT (tag_font prop):
+	// - 'inter' → coloured category pill (use one of the 4 canonical categories)
+	// - 'mono'  → uppercase Lucida Console / Roboto Mono caps tag (for specific
+	//             features, not category-based)
+	// - 'none'  → no tag
+	//
+	// THE FOUR CANONICAL CATEGORIES (use exactly these — no others):
+	// - Webinar         → light #DDD6FE / border #C4B5FD / text #5B21B6
+	// - Business        → light #DBEAFE / border #93C5FD / text #1E3A8A
+	// - New             → light #D1FAE5 / border #A7F3D0 / text #064E3B
+	// - Industry update → light #FFEDD5 / border #FED7AA / text #9A3412
+	//
+	// Pills should be wired up via CIO global-style tokens where possible — see
+	// example-template-blog-article.html for the binding pattern.
+	//
+	// SISTER HEROES:
+	// - display-hero → use for newsletter / editorial emails
+	// - image-hero   → use for promotional / attention-grabbing emails
+	//
+	// See docs/07-composition-patterns.md for the email composition pattern.
+	// See docs/02-design-tokens.md for category palettes + design tokens.
+	// ============================================================
+
 	export const config = {
   label: 'Simple Hero',
   allowedParents: ['x-section', 'x-box', 'main-layout'],

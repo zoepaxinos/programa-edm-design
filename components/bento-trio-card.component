@@ -1,4 +1,15 @@
 <script>
+	// ============================================================
+	// BENTO-TRIO-CARD — individual card inside <bento-trio-row>.
+	//
+	// CONTENT: 1:1 ratio image + short headline + short byline.
+	//
+	// Use 3 cards for Trio preset (3 points/actions) or 4 cards for Quad preset
+	// (4 points/actions). See <bento-trio-wrap> for picking the preset.
+	//
+	// See docs/07-composition-patterns.md for the email composition pattern.
+	// ============================================================
+
 	// Bento Trio card — individual product/feature card.
 	// Reads `bento-theme` context for colours (NOTE: wrap currently sets `product-theme`,
 	// not `bento-theme` — known mismatch, card always falls back to 'light').

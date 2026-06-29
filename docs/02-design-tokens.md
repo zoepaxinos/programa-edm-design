@@ -2,6 +2,14 @@
 
 Brand colours, fonts, spacing, and reusable styling tokens for Programa email components.
 
+## Image specs (Figma)
+
+Per-block image dimensions, ratios, and crop guides live in Figma:
+
+**https://www.figma.com/design/kMcAkZMyDVt8lsnzy8HZLG/Onboarding-Emails?node-id=4104-25938**
+
+Refer to that file when you need the exact pixel dimensions for hero images, bento card images, hosts images, etc.
+
 ## Responsive breakpoints
 
 | Breakpoint | Behaviour | Defined in |
@@ -31,7 +39,19 @@ Do NOT write custom `@media` queries — use the utility classes defined in `mai
 | Body background | `#F0EFED` | — | Master layout body bg in production templates |
 | Card background | `#FCFBF9` | `#2B2926` | Tip cards, host cards, testimonial cards, webinar details |
 | Yellow accent | `#FDFFA2` | `#FDFFA2` | "Get started" button |
-| Purple pale (pill) | `#DDD6FE` | — | Category tag pill in simple-hero |
+
+### Category pill palettes
+
+`<simple-hero>` uses a category tag pill. There are **four canonical category labels** — exactly these, no others — each with a fixed three-tone palette. Pills are typically wired up via CIO global-style tokens (see [Workspace-level global styles](#workspace-level-global-styles) below), but the underlying hex values are:
+
+| Category | Light (pill bg fill) | Mid (pill border) | Deep (pill text) |
+|---|---|---|---|
+| **Webinar** | `#DDD6FE` | `#C4B5FD` | `#5B21B6` |
+| **Business** | `#DBEAFE` | `#93C5FD` | `#1E3A8A` |
+| **New** | `#D1FAE5` | `#A7F3D0` | `#064E3B` |
+| **Industry update** | `#FFEDD5` | `#FED7AA` | `#9A3412` |
+
+These match Tailwind's 100 / 300 / 800–900 shades for each colour family. Marketers pick the category label; the three colours are determined. Don't invent new categories or remix the colours — the four labels above are the brand's category-tag system, shared with the marketing website.
 
 ### Borders
 

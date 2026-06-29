@@ -1,4 +1,25 @@
 <script>
+// ============================================================
+// FEATURE-POINTS-BLOCK — primary copy with dot points.
+//
+// Use when the message has 1-6 distinct points that benefit from being
+// broken out as a list. Typical placement: after the image-block, before any
+// secondary content section.
+//
+// STRUCTURE: title + body + bulleted or numbered list + optional CTA.
+//
+// HEADING FONT (title_font prop):
+// - 'inter' → for product-related communications
+// - 'times' → for editorial-style communications
+//
+// SISTER BLOCK: editorial-text-block (text) — use that when the message
+// reads as natural prose and doesn't need dot points.
+//
+// CTA RULE: 1-2 CTAs per email maximum. Each block with a CTA toggle counts.
+//
+// See docs/07-composition-patterns.md for the email composition pattern.
+// ============================================================
+
 export const config = {
   label: 'Text Points',
   allowedParents: ['x-section', 'x-box', 'main-layout'],
