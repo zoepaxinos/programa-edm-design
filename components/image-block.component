@@ -10,6 +10,8 @@
 // - show_border  → true (the standard look)
 // - full_width   → reserved for full-bleed hero-style images (834px)
 // - square_ratio → 1:1 special case
+// - image_link   → optional URL. When set, the image is wrapped in an <a>;
+//                  when empty, renders as a bare <img>.
 //
 // IMAGE ALT TEXT: usually omitted. If set, repeat the surrounding headline.
 // For per-block image dimensions, see the Figma file linked in
@@ -19,16 +21,15 @@
 // ============================================================
 
 // Image Block (Component Tag: image-block)
-// Standalone image with configurable width / aspect / radius / border.
+// Standalone image with configurable width / aspect / radius / border / link.
 // Sibling to image-hero — same effective-width and hidden-prop patterns.
 //
 // Combination notes:
-//   - full_width=true  → image is 834px wide (bleeds to outer wrapper)
+//   - full_width=true   → image is 834px wide (bleeds to outer wrapper)
 //   - square_ratio=true → height = width (1:1)
 //   - full_width + square_ratio together → 834×834px full-bleed square
-//
-// Minor: template always wraps image in <a> tag even when image_link is empty
-// (the hasLink const is computed but unused). Click-to-nowhere when no link set.
+//   - image_link set    → wraps image in <a> (conditional via #if="hasLink")
+//   - image_link empty  → renders bare <img> (no click-to-nowhere)
 
 export const config = {
   label: "Image Block",
@@ -49,7 +50,7 @@ export const props = Component.defineProps({
   },
   image_src: {
     label: "Image",
-    schema: Component.props.string().default("https://placehold.co/700x320"),
+    schema: Component.props.string().default("https://placehold.co/700x400"),
     type: "media",
     accept: "image/*"
   },
@@ -75,7 +76,7 @@ export const props = Component.defineProps({
   },
   image_height: {
     label: "Image height (px)",
-    schema: Component.props.number().default(320),
+    schema: Component.props.number().default(400),
     type: "number",
     hidden: (props) => props.square_ratio || props.full_width
   },
@@ -107,15 +108,12 @@ const bgColor = (themes[props.theme] || themes["light"]).bg;
 
 const effectiveWidth = props.full_width ? 834 : 700;
 const computedHeight = props.square_ratio ? effectiveWidth : props.image_height;
-const imgHeightStyle = props.full_width ? "auto" : (computedHeight + "px");
 const computedRadius = props.full_width ? "0px" : props.border_radius + "px";
 
 const imgStyle = {
   display: "block",
   width: "100%",
-  maxWidth: effectiveWidth + "px",
-  height: imgHeightStyle,
-  objectFit: "cover",
+  height: "auto",
   borderRadius: computedRadius,
   ...(props.show_border ? { border: "1px solid rgba(0,0,0,0.08)" } : {}),
 };
@@ -135,13 +133,19 @@ const hasLink         = props.image_link && props.image_link.trim() !== "";
       <table :width="effectiveWidth" align="center" :style="innerTableStyle" cellpadding="0" cellspacing="0">
         <tr>
           <td>
-            <a :href="props.image_link" target="_blank" style="display:block;line-height:0;font-size:0;">
+            <a #if="hasLink" :href="props.image_link" target="_blank" style="display:block;line-height:0;font-size:0;">
               <img :src="props.image_src"
                    :alt="props.image_alt"
                    :width="effectiveWidth"
-                   :height="props.full_width ? 'auto' : computedHeight"
+                   :height="computedHeight"
                    :style="imgStyle" />
             </a>
+            <img #if="!hasLink"
+                 :src="props.image_src"
+                 :alt="props.image_alt"
+                 :width="effectiveWidth"
+                 :height="computedHeight"
+                 :style="imgStyle" />
           </td>
         </tr>
       </table>

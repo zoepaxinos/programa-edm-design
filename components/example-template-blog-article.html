@@ -20,9 +20,13 @@
     <buttons-section></buttons-section>
     <buttons-section></buttons-section>
 
-    <!-- Pill colours bound to workspace global styles for brand consistency -->
-    <simple-hero :pill_bg="globalStyles.colors.bluelight_k7uq2qeuydlh" :pill_border="globalStyles.colors.blue_vc92guyew2fw">
-      <fragment #slot="label"><span style="color: rgb(30, 58, 138);">Business</span></fragment>
+    <!-- Pill colours bound to the Business category tokens. See docs/02-design-tokens.md
+         for the full set of category palettes (Webinar / Business / New / Industry update). -->
+    <simple-hero
+      :pill_bg="globalStyles.colors.pillbusinessbg_4c0692c2dae8"
+      :pill_border="globalStyles.colors.pillbusinessborder_f331054dc2c9"
+      :pill_text="globalStyles.colors.pillbusinesstext_06562bc49560">
+      <fragment #slot="label">Business</fragment>
       <fragment #slot="title">A client asks for a discount.<br>Now what?</fragment>
     </simple-hero>
 

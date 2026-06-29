@@ -42,16 +42,58 @@ Do NOT write custom `@media` queries — use the utility classes defined in `mai
 
 ### Category pill palettes
 
-`<simple-hero>` uses a category tag pill. There are **four canonical category labels** — exactly these, no others — each with a fixed three-tone palette. Pills are typically wired up via CIO global-style tokens (see [Workspace-level global styles](#workspace-level-global-styles) below), but the underlying hex values are:
+`<simple-hero>` uses a category tag pill. There are **four canonical category labels** — exactly these, no others — each with a fixed three-tone palette. Pills are wired up via CIO global-style tokens (created 2026-06-29 in the workspace's color group).
 
-| Category | Light (pill bg fill) | Mid (pill border) | Deep (pill text) |
-|---|---|---|---|
-| **Webinar** | `#DDD6FE` | `#C4B5FD` | `#5B21B6` |
-| **Business** | `#DBEAFE` | `#93C5FD` | `#1E3A8A` |
-| **New** | `#D1FAE5` | `#A7F3D0` | `#064E3B` |
-| **Industry update** | `#FFEDD5` | `#FED7AA` | `#9A3412` |
+**The component takes 3 props for the pill:** `pill_bg`, `pill_border`, `pill_text` — pass the matching trio of tokens for the chosen category.
 
-These match Tailwind's 100 / 300 / 800–900 shades for each colour family. Marketers pick the category label; the three colours are determined. Don't invent new categories or remix the colours — the four labels above are the brand's category-tag system, shared with the marketing website.
+#### Webinar (Purple)
+
+| Role | Hex | CIO token reference |
+|---|---|---|
+| `pill_bg` | `#DDD6FE` | `globalStyles.colors.pillwebinarbg_b610507f2582` |
+| `pill_border` | `#C4B5FD` | `globalStyles.colors.pillwebinarborder_d4ffd8876184` |
+| `pill_text` | `#5B21B6` | `globalStyles.colors.pillwebinartext_4d27f9359c0c` |
+
+#### Business (Blue)
+
+| Role | Hex | CIO token reference |
+|---|---|---|
+| `pill_bg` | `#DBEAFE` | `globalStyles.colors.pillbusinessbg_4c0692c2dae8` |
+| `pill_border` | `#93C5FD` | `globalStyles.colors.pillbusinessborder_f331054dc2c9` |
+| `pill_text` | `#1E3A8A` | `globalStyles.colors.pillbusinesstext_06562bc49560` |
+
+#### New (Green)
+
+| Role | Hex | CIO token reference |
+|---|---|---|
+| `pill_bg` | `#D1FAE5` | `globalStyles.colors.pillnewbg_0655a54d346f` |
+| `pill_border` | `#A7F3D0` | `globalStyles.colors.pillnewborder_076f9900ede4` |
+| `pill_text` | `#064E3B` | `globalStyles.colors.pillnewtext_ab70dac1f09d` |
+
+#### Industry update (Orange)
+
+| Role | Hex | CIO token reference |
+|---|---|---|
+| `pill_bg` | `#FFEDD5` | `globalStyles.colors.pillindustrybg_ee6d23355775` |
+| `pill_border` | `#FED7AA` | `globalStyles.colors.pillindustryborder_26180d267778` |
+| `pill_text` | `#9A3412` | `globalStyles.colors.pillindustrytext_ac9d00b26951` |
+
+**Usage pattern** (in email markup, pass all three tokens for the chosen category):
+
+```html
+<simple-hero
+  :pill_bg="globalStyles.colors.pillbusinessbg_4c0692c2dae8"
+  :pill_border="globalStyles.colors.pillbusinessborder_f331054dc2c9"
+  :pill_text="globalStyles.colors.pillbusinesstext_06562bc49560"
+>
+  <fragment #slot="tag">Business</fragment>
+  <!-- ...other slots -->
+</simple-hero>
+```
+
+Hex values match Tailwind's 100 / 300 / 800–900 shades for each colour family. Marketers pick the category label; the three colours are determined. Don't invent new categories or remix the colours — the four labels above are the brand's category-tag system, shared with the marketing website.
+
+**Why use the tokens, not the hex values?** A colour change in the CIO Design Studio Style settings propagates to every email automatically. Hex values in markup don't.
 
 ### Borders
 

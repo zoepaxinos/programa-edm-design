@@ -140,7 +140,7 @@ Padding props (`padding_top`, `padding_bottom`) default to `30px`. Inner content
 - **Conditional prop visibility** — `hidden: (props) => props.full_width` hides a prop from the right-hand panel based on other prop values. See `image-block`, `image-hero`.
 - **Type:slider** — `type: 'slider'` with `min`, `max`, `step`, `helpText` renders a range slider. See `image-hero` overlay opacity.
 - **Conditional Google Fonts load** — `<link #if="useMonoTag" href="...">` loads a web font only when needed. See `simple-hero`.
-- **globalStyles references** — `:pill_bg="globalStyles.colors.bluelight_k7uq2qeuydlh"` binds a prop to a CIO workspace-level token. See `example-template-blog-article.html`.
+- **globalStyles references** — `:pill_bg="globalStyles.colors.pillbusinessbg_4c0692c2dae8"` binds a prop to a CIO workspace-level token. The four category-pill palettes (Webinar / Business / New / Industry update) live as globalStyles tokens — see `docs/02-design-tokens.md` for the full token IDs and `example-template-blog-article.html` for the binding pattern.
 
 ## File naming
 
