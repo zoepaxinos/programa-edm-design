@@ -1,4 +1,25 @@
 <script>
+	// ============================================================
+	// WEBINAR-DETAILS — 2×2 info card for webinar emails.
+	//
+	// Used in webinar invitations and reminders. Breaks out four event details
+	// into a 2×2 grid:
+	//
+	// - Date    (label "Date",   e.g. "Thu 12 Jun")
+	// - Time    (label "Time",   e.g. "11:00AM")
+	// - Length  (label "Length", e.g. "45 mins")
+	// - Cost    (label "Cost",   usually "Free")
+	//
+	// Each cell is a label + value pair. Slot names follow that pattern:
+	// label_date / date, label_time / time, label_length / length,
+	// label_cost / cost. Labels are typically the defaults; values change
+	// per webinar.
+	//
+	// ONLY USE in webinar-related emails.
+	//
+	// See docs/07-composition-patterns.md for the email composition pattern.
+	// ============================================================
+
 	// Webinar Details (Component Tag: serge-webinar-details)
 	// 4-cell info card: Date / Time / Length / Cost. Each cell has a label + value slot.
 	// Card colours are fixed (light) — theme only affects the outer wrapper bg.

@@ -1,4 +1,16 @@
 <script>
+	// ============================================================
+	// MAIN-LAYOUT — the base wrapper.
+	//
+	// Every Programa email is built on top of <main-layout>. It carries the global
+	// CSS, fonts, the responsive utility class system (master breakpoint 851px,
+	// narrow-mobile 370px), and the slot that holds every other block.
+	//
+	// Don't ship an email without it.
+	//
+	// See docs/07-composition-patterns.md for the email composition pattern.
+	// ============================================================
+
 	export const config = {
 		label: 'Main Layout',
 	};

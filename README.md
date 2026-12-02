@@ -119,11 +119,12 @@ Real-world compositions of components into full email templates. Use these to un
 
 - `CLAUDE.md` — full context for AI-assisted builds. Read this first if using Claude Code.
 - `docs/01-build-process.md` — the nine-step build process and hard rules.
-- `docs/02-design-tokens.md` — colours, fonts, spacing, button styles.
+- `docs/02-design-tokens.md` — colours, fonts, spacing, button styles, category-pill palettes, Figma image specs link.
 - `docs/03-cio-syntax.md` — Customer.io Design Studio directive cheatsheet + full utility class list + definition vs usage syntax.
 - `docs/04-known-issues.md` — every bug encountered and the fix that worked.
 - `docs/05-new-component-brief.md` — template for briefing a new component build.
 - `docs/06-cio-mcp-setup.md` — how to pair this repo with Customer.io's MCP server so Claude can read/write actual CIO broadcasts.
+- `docs/07-composition-patterns.md` — how components are sequenced into full emails. The canonical pattern + rules per email type. Read this when building a new template.
 - `.mcp.json.template` — sample Claude Desktop / Claude Code config for the CIO MCP server (no real credentials).
 
 ## Known dead markup in templates

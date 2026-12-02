@@ -1,4 +1,21 @@
 <script>
+	// ============================================================
+	// EDITORIAL-FOOTER — narrow special-case footer.
+	//
+	// RESERVED FOR:
+	// - "Made with Programa" customer-feature content
+	// - One-off promotional emails
+	//
+	// In practice, most editorial emails still use the regular <footer-new>
+	// rather than this variant. This is a narrow special-case footer — when
+	// in doubt, use footer-new instead.
+	//
+	// LAYOUT: narrower 475px inner content with centred tagline + 5 social
+	// icons + copyright/unsubscribe.
+	//
+	// See docs/07-composition-patterns.md for the email composition pattern.
+	// ============================================================
+
 	export const config = {
   label: 'Editorial Footer',
   allowedParents: ['x-section', 'x-box', 'main-layout'],

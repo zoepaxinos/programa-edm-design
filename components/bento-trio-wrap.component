@@ -1,4 +1,22 @@
 <script>
+	// ============================================================
+	// BENTO-TRIO-WRAP — multi-card breakdown grid wrapper.
+	//
+	// Pairs with <bento-trio-row> → <bento-trio-card> children (three-level
+	// structure). Wrap broadcasts layout + theme context, row arranges cards,
+	// card renders the actual content.
+	//
+	// USE FOR: breaking content out into multiple points or actions.
+	//
+	// TWO PRESETS — PICK BY COUNT, NOT VISUAL PREFERENCE:
+	// - Trio preset (3 cards in 1 row) → 3 points or 3 actions
+	// - Quad preset (2×2 grid)         → 4 points or 4 actions
+	//
+	// Each card: 1:1 image + short headline + short byline.
+	//
+	// See docs/07-composition-patterns.md for the email composition pattern.
+	// ============================================================
+
 	// Bento Trio wrap (Component Tag: bento-trio-wrap)
 	// Three-level pattern: wrap → row → card.
 	// Two presets: Trio (3 cards × 1 row) and Quad (2 cards × 2 rows).

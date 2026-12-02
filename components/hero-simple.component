@@ -1,4 +1,54 @@
 <script>
+	// ============================================================
+	// SIMPLE-HERO — most common hero. Block 2 in the composition pattern.
+	//
+	// Structure: small category tag pill OR mono-caps tag, serif headline, byline.
+	//
+	// TAG FONT (tag_font prop):
+	// - 'inter' → coloured category pill (use one of the 4 canonical categories)
+	// - 'mono'  → uppercase Lucida Console / Roboto Mono caps tag (for specific
+	//             features, not category-based)
+	// - 'none'  → no tag
+	//
+	// THE FOUR CANONICAL CATEGORIES (use exactly these — no others):
+	// - Webinar         → bg #DDD6FE / border #C4B5FD / text #5B21B6
+	// - Business        → bg #DBEAFE / border #93C5FD / text #1E3A8A
+	// - New             → bg #D1FAE5 / border #A7F3D0 / text #064E3B
+	// - Industry update → bg #FFEDD5 / border #FED7AA / text #9A3412
+	//
+	// PILL PROPS (pass all three for the chosen category):
+	//   pill_bg     → background fill of the pill
+	//   pill_border → border colour
+	//   pill_text   → text colour
+	//
+	// Wire these up via CIO global-style tokens, not raw hex. Token IDs:
+	//
+	//   Webinar:         globalStyles.colors.pillwebinarbg_b610507f2582
+	//                    globalStyles.colors.pillwebinarborder_d4ffd8876184
+	//                    globalStyles.colors.pillwebinartext_4d27f9359c0c
+	//
+	//   Business:        globalStyles.colors.pillbusinessbg_4c0692c2dae8
+	//                    globalStyles.colors.pillbusinessborder_f331054dc2c9
+	//                    globalStyles.colors.pillbusinesstext_06562bc49560
+	//
+	//   New:             globalStyles.colors.pillnewbg_0655a54d346f
+	//                    globalStyles.colors.pillnewborder_076f9900ede4
+	//                    globalStyles.colors.pillnewtext_ab70dac1f09d
+	//
+	//   Industry update: globalStyles.colors.pillindustrybg_ee6d23355775
+	//                    globalStyles.colors.pillindustryborder_26180d267778
+	//                    globalStyles.colors.pillindustrytext_ac9d00b26951
+	//
+	// See example-template-blog-article.html for the binding pattern.
+	//
+	// SISTER HEROES:
+	// - display-hero → use for newsletter / editorial emails
+	// - image-hero   → use for promotional / attention-grabbing emails
+	//
+	// See docs/07-composition-patterns.md for the email composition pattern.
+	// See docs/02-design-tokens.md for category palettes + design tokens.
+	// ============================================================
+
 	export const config = {
   label: 'Simple Hero',
   allowedParents: ['x-section', 'x-box', 'main-layout'],
@@ -57,6 +107,11 @@
 			schema: Component.props.string().default('#C4B5FD'),
 			type: 'color',
 		},
+		pill_text: {
+			label: 'Label text color',
+			schema: Component.props.string().default('#5B21B6'),
+			type: 'color',
+		},
 		padding_top: {
 			label: 'Padding top (px)',
 			schema: Component.props.number().default(30),
@@ -88,7 +143,7 @@
 	// Either add `tag_font_weight` to defineProps or hardcode the weight.
 	const tagStyle = useMonoTag
 		? `display:inline-block; font:${props.tag_font_weight ?? 300} 12px/16px 'Roboto Mono', 'Courier New', Courier, monospace; color:#7B736C; text-transform:uppercase; letter-spacing:1.5px; padding:0 0 10px;`
-		: `display:inline-block; background:${props.pill_bg}; padding:0 5px; font:12px/18px Arial, Helvetica, sans-serif, Inter; color:#5B21B6; border:1px solid ${props.pill_border}; border-radius:6px;`;
+		: `display:inline-block; background:${props.pill_bg}; padding:0 5px; font:12px/18px Arial, Helvetica, sans-serif, Inter; color:${props.pill_text}; border:1px solid ${props.pill_border}; border-radius:6px;`;
 </script>
 
 <template>

@@ -1,65 +1,161 @@
 <script>
+// ============================================================
+// IMAGE-BLOCK — standalone image.
+//
+// Typical placement: directly after the hero, before the primary copy. Gives
+// the email visual context. Can also appear as a secondary content block
+// later in the email.
+//
+// COMMON SETTINGS:
+// - show_border  → true (the standard look)
+// - full_width   → reserved for full-bleed hero-style images (834px)
+// - square_ratio → 1:1 special case
+// - image_link   → optional URL. When set, the image is wrapped in an <a>;
+//                  when empty, renders as a bare <img>.
+//
+// IMAGE ALT TEXT: usually omitted. If set, repeat the surrounding headline.
+// For per-block image dimensions, see the Figma file linked in
+// docs/02-design-tokens.md.
+//
+// See docs/07-composition-patterns.md for the email composition pattern.
+// ============================================================
+
 // Image Block (Component Tag: image-block)
-// Standalone image with configurable width / aspect / radius / border.
+// Standalone image with configurable width / aspect / radius / border / link.
 // Sibling to image-hero — same effective-width and hidden-prop patterns.
 //
 // Combination notes:
-//   - full_width=true  → image is 834px wide (bleeds to outer wrapper)
+//   - full_width=true   → image is 834px wide (bleeds to outer wrapper)
 //   - square_ratio=true → height = width (1:1)
 //   - full_width + square_ratio together → 834×834px full-bleed square
+//   - image_link set    → wraps image in <a> (conditional via #if="hasLink")
+//   - image_link empty  → renders bare <img> (no click-to-nowhere)
 //
-// Synced from the live Customer.io workspace (image-block) on 2 Dec 2026.
-// The hasLink fix is present: a non-blank image_link wraps the <img> in an
-// <a>; an empty / whitespace-only link renders a bare <img> (no empty anchor,
-// no Outlook rendering issue). Four-theme background support (light / dark /
-// blue / dark_blue). Keep this file in sync with CIO — do not reintroduce the
-// unconditional <a> wrap.
+// Synced from the live Customer.io workspace on 2 Dec 2026: the hasLink fix
+// (conditional <a> wrap, Outlook-safe empty-link rendering) plus four-theme
+// background support (light / dark / blue / dark_blue). Keep in sync with CIO
+// — do not reintroduce the unconditional <a> wrap or drop the blue themes.
 
-  export const config = {
-    label: "Image Block",
-    presets: [{ icon: "image", label: "Image Block", content: "<image-block></image-block>", section: "content" }],
-  };
-  export const props = Component.defineProps({
-    theme: { label: "Color theme", schema: Component.props.enum(["light", "dark", "blue", "dark_blue"]).default("light"), type: "select", options: [{ label: "Light", value: "light" }, { label: "Dark", value: "dark" }, { label: "Blue", value: "blue" }, { label: "Dark Blue", value: "dark_blue" }] },
-    image_src: { label: "Image", schema: Component.props.string().default("https://placehold.co/700x400"), type: "media", accept: "image/*" },
-    image_alt: { label: "Image alt text", schema: Component.props.string().default(""), type: "text" },
-    image_link: { label: "Image link URL", schema: Component.props.string().default(""), type: "text" },
-    full_width: { label: "Full width", schema: Component.props.boolean().default(false), type: "switch" },
-    square_ratio: { label: "1:1 square ratio", schema: Component.props.boolean().default(false), type: "switch" },
-    image_height: { label: "Image height (px)", schema: Component.props.number().default(400), type: "number", hidden: (props) => props.square_ratio || props.full_width },
-    border_radius: { label: "Border radius (px)", schema: Component.props.number().default(8), type: "number", hidden: (props) => props.full_width },
-    show_border: { label: "Show border", schema: Component.props.boolean().default(false), type: "switch" },
-    padding_top: { label: "Padding top (px)", schema: Component.props.number().default(30), type: "number" },
-    padding_bottom: { label: "Padding bottom (px)", schema: Component.props.number().default(30), type: "number" },
-  });
-  const themes = { light: { bg: "#ffffff" }, dark: { bg: "#1A1916" }, blue: { bg: "#0F87D7" }, dark_blue: { bg: "#0C1C30" } };
-  const bgColor = (themes[props.theme] || themes["light"]).bg;
-  const effectiveWidth = props.full_width ? 834 : 700;
-  const computedHeight = props.square_ratio ? effectiveWidth : props.image_height;
-  const computedRadius = props.full_width ? "0px" : props.border_radius + "px";
-  const imgStyle = {
-    display: "block",
-    width: "100%",
-    height: "auto",
-    borderRadius: computedRadius,
-    ...(props.show_border ? { border: "1px solid rgba(0,0,0,0.08)" } : {}),
-  };
-  const innerTableStyle = { maxWidth: effectiveWidth + "px", width: "100% !important", margin: "0 auto" };
-  const sidePadding = props.full_width ? "0px" : "20px";
-  const paddingStyle = { padding: props.padding_top + "px " + sidePadding + " " + props.padding_bottom + "px" };
-  const hasLink = props.image_link && props.image_link.trim() !== "";
+export const config = {
+  label: "Image Block",
+  presets: [
+    { icon: "image", label: "Image Block", content: "<image-block></image-block>", section: "content" }
+  ],
+};
+
+export const props = Component.defineProps({
+  theme: {
+    label: "Color theme",
+    schema: Component.props.enum(["light", "dark", "blue", "dark_blue"]).default("light"),
+    type: "select",
+    options: [
+      { label: "Light",     value: "light"     },
+      { label: "Dark",      value: "dark"      },
+      { label: "Blue",      value: "blue"      },
+      { label: "Dark Blue", value: "dark_blue" }
+    ]
+  },
+  image_src: {
+    label: "Image",
+    schema: Component.props.string().default("https://placehold.co/700x400"),
+    type: "media",
+    accept: "image/*"
+  },
+  image_alt: {
+    label: "Image alt text",
+    schema: Component.props.string().default(""),
+    type: "text"
+  },
+  image_link: {
+    label: "Image link URL",
+    schema: Component.props.string().default(""),
+    type: "text"
+  },
+  full_width: {
+    label: "Full width",
+    schema: Component.props.boolean().default(false),
+    type: "switch"
+  },
+  square_ratio: {
+    label: "1:1 square ratio",
+    schema: Component.props.boolean().default(false),
+    type: "switch"
+  },
+  image_height: {
+    label: "Image height (px)",
+    schema: Component.props.number().default(400),
+    type: "number",
+    hidden: (props) => props.square_ratio || props.full_width
+  },
+  border_radius: {
+    label: "Border radius (px)",
+    schema: Component.props.number().default(8),
+    type: "number",
+    hidden: (props) => props.full_width
+  },
+  show_border: {
+    label: "Show border",
+    schema: Component.props.boolean().default(false),
+    type: "switch"
+  },
+  padding_top: {
+    label: "Padding top (px)",
+    schema: Component.props.number().default(30),
+    type: "number"
+  },
+  padding_bottom: {
+    label: "Padding bottom (px)",
+    schema: Component.props.number().default(30),
+    type: "number"
+  },
+});
+
+const themes  = { light: { bg: "#ffffff" }, dark: { bg: "#1A1916" }, blue: { bg: "#0F87D7" }, dark_blue: { bg: "#0C1C30" } };
+const bgColor = (themes[props.theme] || themes["light"]).bg;
+
+const effectiveWidth = props.full_width ? 834 : 700;
+const computedHeight = props.square_ratio ? effectiveWidth : props.image_height;
+const computedRadius = props.full_width ? "0px" : props.border_radius + "px";
+
+const imgStyle = {
+  display: "block",
+  width: "100%",
+  height: "auto",
+  borderRadius: computedRadius,
+  ...(props.show_border ? { border: "1px solid rgba(0,0,0,0.08)" } : {}),
+};
+
+const innerTableStyle = { maxWidth: effectiveWidth + "px", width: "100% !important", margin: "0 auto" };
+const sidePadding     = props.full_width ? "0px" : "20px";
+const paddingStyle    = { padding: props.padding_top + "px " + sidePadding + " " + props.padding_bottom + "px" };
+const hasLink         = props.image_link && props.image_link.trim() !== "";
 </script>
 <template>
-<table #root width="834" align="center" :style="`max-width:834px;width:100%;margin:0 auto;background:${bgColor};`" cellpadding="0" cellspacing="0" role="presentation">
-    <tr>
-      <td :style="paddingStyle">
-        <table :width="effectiveWidth" align="center" :style="innerTableStyle" cellpadding="0" cellspacing="0">
-          <tr><td>
-            <a #if="hasLink" :href="props.image_link" target="_blank" style="display:block;line-height:0;font-size:0;"><img :src="props.image_src" :alt="props.image_alt" :width="effectiveWidth" :height="computedHeight" :style="imgStyle" /></a>
-            <img #if="!hasLink" :src="props.image_src" :alt="props.image_alt" :width="effectiveWidth" :height="computedHeight" :style="imgStyle" />
-          </td></tr>
-        </table>
-      </td>
-    </tr>
-  </table>
+<table #root width="834" align="center"
+       :style="`max-width:834px;width:100%;margin:0 auto;background:${bgColor};`"
+       cellpadding="0" cellspacing="0" role="presentation">
+  <tr>
+    <td :style="paddingStyle">
+      <table :width="effectiveWidth" align="center" :style="innerTableStyle" cellpadding="0" cellspacing="0">
+        <tr>
+          <td>
+            <a #if="hasLink" :href="props.image_link" target="_blank" style="display:block;line-height:0;font-size:0;">
+              <img :src="props.image_src"
+                   :alt="props.image_alt"
+                   :width="effectiveWidth"
+                   :height="computedHeight"
+                   :style="imgStyle" />
+            </a>
+            <img #if="!hasLink"
+                 :src="props.image_src"
+                 :alt="props.image_alt"
+                 :width="effectiveWidth"
+                 :height="computedHeight"
+                 :style="imgStyle" />
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
 </template>

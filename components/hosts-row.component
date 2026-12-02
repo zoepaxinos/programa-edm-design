@@ -1,4 +1,23 @@
 <script>
+	// ============================================================
+	// HOSTS-ROW — testimonial / featured-designer card. Child of <hosts-wrap>.
+	//
+	// STRUCTURE:
+	// - Image → designer who said the quote OR an interior shot from their work
+	// - Byline (name_top) → name of the designer being quoted
+	// - Avatar → designer's photo OR the studio logo
+	// - Studio name + meta (name_bottom / author_title) → studio name plus the
+	//   designer's location OR title
+	// - Quote → the centrepiece content
+	//
+	// VARIANT: show_cta toggle replaces the meta line with a CTA button.
+	//
+	// SISTER BLOCK: half-image-testimonial-row — use that when the IMAGE is
+	// doing equal emotional work alongside the quote (50/50 split).
+	//
+	// See docs/07-composition-patterns.md for the email composition pattern.
+	// ============================================================
+
 	// Hosts row — repeatable card inside hosts-wrap.
 	// Bottom section toggles between author details (default) and CTA button (show_cta=true).
 	// `RobotoMono500` and `Inter500` in font-family stacks are intentional weight triggers —

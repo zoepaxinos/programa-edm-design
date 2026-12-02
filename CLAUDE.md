@@ -13,15 +13,21 @@ Marketers paste these into the Customer.io code editor to register them, then dr
 When asked to build a new component, read these in order:
 
 1. `docs/01-build-process.md` — the nine-step process and hard rules
-2. `docs/02-design-tokens.md` — brand colours, fonts, spacing, button styles
+2. `docs/02-design-tokens.md` — brand colours, fonts, spacing, button styles, category-pill palettes, Figma image specs
 3. `docs/03-cio-syntax.md` — directive cheatsheet, slot/prop syntax, full utility class list, insertion vs definition syntax
 4. `docs/04-known-issues.md` — every bug encountered during the build-out and its fix
-5. `components/` — every existing component as a reference. Use these as templates for new builds.
-6. `components/example-template-*.html` — six real-world template compositions showing how the library composes together.
+5. `docs/07-composition-patterns.md` — how components are sequenced into full emails. The canonical pattern + email-type variations
+6. `components/` — every existing component as a reference. **Each `.component` file starts with a header comment block that describes what the block is for, when to use it, and how it relates to sibling blocks.** Read the header before reusing.
+7. `components/example-template-*.html` — six real-world template compositions showing how the library composes together.
+
+When asked to build a new full email (not a component, but a composition of existing components):
+
+- Start with `docs/07-composition-patterns.md` to pick the right sequence.
+- Open the matching `components/example-template-*.html` and start from there — don't build from scratch.
 
 When asked to read, edit, or update an actual Customer.io broadcast / draft / campaign:
 
-7. `docs/06-cio-mcp-setup.md` — how Claude pairs with Customer.io's MCP server. The repo gives you the component conventions; the MCP gives you read/write access to the actual CIO data. You need both.
+8. `docs/06-cio-mcp-setup.md` — how Claude pairs with Customer.io's MCP server. The repo gives you the component conventions; the MCP gives you read/write access to the actual CIO data. You need both.
 
 ## How to build a new component
 
@@ -134,7 +140,7 @@ Padding props (`padding_top`, `padding_bottom`) default to `30px`. Inner content
 - **Conditional prop visibility** — `hidden: (props) => props.full_width` hides a prop from the right-hand panel based on other prop values. See `image-block`, `image-hero`.
 - **Type:slider** — `type: 'slider'` with `min`, `max`, `step`, `helpText` renders a range slider. See `image-hero` overlay opacity.
 - **Conditional Google Fonts load** — `<link #if="useMonoTag" href="...">` loads a web font only when needed. See `simple-hero`.
-- **globalStyles references** — `:pill_bg="globalStyles.colors.bluelight_k7uq2qeuydlh"` binds a prop to a CIO workspace-level token. See `example-template-blog-article.html`.
+- **globalStyles references** — `:pill_bg="globalStyles.colors.pillbusinessbg_4c0692c2dae8"` binds a prop to a CIO workspace-level token. The four category-pill palettes (Webinar / Business / New / Industry update) live as globalStyles tokens — see `docs/02-design-tokens.md` for the full token IDs and `example-template-blog-article.html` for the binding pattern.
 
 ## File naming
 

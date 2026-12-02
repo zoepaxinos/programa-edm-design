@@ -1,4 +1,16 @@
 <script>
+// ============================================================
+// TWO-PRODUCTS-AND-DETAILS-WRAP — Schedule product cards wrapper.
+//
+// Pairs with <two-products-and-details-row> child(ren). The wrap holds the
+// section title slot; the row(s) hold the actual product cards.
+//
+// USE FOR: displaying Schedule items (a UI concept inside the Programa
+// product) packaged for email.
+//
+// See docs/07-composition-patterns.md for the email composition pattern.
+// ============================================================
+
 // Two Products Details wrap (Component Tag: two-products-and-details-wrap)
 // Wrapper for repeatable two-card product rows. Has a section title slot.
 // Theme enum uses 'white' / 'dark' (not 'light' / 'dark').

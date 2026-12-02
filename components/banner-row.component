@@ -1,4 +1,16 @@
 <script>
+	// ============================================================
+	// BANNER-ROW — high-contrast call-out card. Child of <banner-wrap>.
+	//
+	// Renders inside <banner-wrap> (which inverts the theme for contrast).
+	// Used rarely — only for call-outs about a new feature or new editorial.
+	//
+	// Structure: serif title + accompanying image. Image position toggleable
+	// (left or right).
+	//
+	// See docs/07-composition-patterns.md for the email composition pattern.
+	// ============================================================
+
 	// Banner row (Component Tag: serge-notice-row)
 	// Repeatable card inside serge-notice-wrap. Theme INVERTED from parent
 	// (light parent → dark card, dark parent → light card) for high-contrast callout.

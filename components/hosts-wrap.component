@@ -1,4 +1,19 @@
 <script>
+	// ============================================================
+	// HOSTS-WRAP — testimonial / featured-designer wrapper.
+	//
+	// Pairs with <hosts-row> child(ren). Wrap sets the shared theme context;
+	// row(s) render the actual testimonial cards.
+	//
+	// USE FOR: customer testimonials, featured-designer profiles where the
+	// QUOTE is the centrepiece and the image is supporting context.
+	//
+	// SISTER PATTERN: half-image-testimonial-wrap — use that when the IMAGE is
+	// doing equal emotional work alongside the quote (50/50 split layout).
+	//
+	// See docs/07-composition-patterns.md for the email composition pattern.
+	// ============================================================
+
 	// NOTE: presets.content has a malformed HTML string (missing closing
 	// </hosts-row> tags). Preserved as-is to match production. If Pax wants
 	// to fix it, change to:
