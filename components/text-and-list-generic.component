@@ -1,0 +1,144 @@
+<script>
+	export const config = {
+		label: 'Text And List - Generic',
+		allowedParents: ['x-section', 'x-box', 'main-layout'],
+		presets: [
+			{
+				label: 'Text And List - Generic',
+				content: '<text-and-list-generic><text-and-list-generic-item #slot="list"></text-and-list-generic-item></text-and-list-generic>',
+				section: '~Generic~'
+			},
+		],
+	};
+
+	export const slots = Component.defineSlots({
+		text_01: {
+			schema: Component.slots.text(),
+			marks: ['bold', 'italic', 'color', 'link', 'linebreak'],
+		},
+		text_02: {
+			schema: Component.slots.text(),
+			marks: ['bold', 'italic', 'underline', 'color', 'link', 'linebreak'],
+		},
+		list: {
+			schema: Component.slots.children(['text-and-list-generic-item']),
+		},
+		btn_text: {
+			schema: Component.slots.text(),
+			marks: ['bold'],
+		},
+	});
+
+	export const props = Component.defineProps({
+		theme: {
+			label: 'Color theme',
+			schema: Component.props.enum(['white', 'dark', 'blue', 'dark_blue']).default('white'),
+			type: 'select',
+			options: [
+				{ label: 'White',     value: 'white'     },
+				{ label: 'Dark',      value: 'dark'      },
+				{ label: 'Blue',      value: 'blue'      },
+				{ label: 'Dark Blue', value: 'dark_blue' },
+			],
+		},
+		bg_override: {
+			label: 'Background color (overrides theme)',
+			schema: Component.props.string().optional(),
+			type: 'color',
+		},
+		padding_top: {
+			label: 'Padding top (px)',
+			schema: Component.props.number().default(30),
+			type: 'number',
+		},
+		padding_bottom: {
+			label: 'Padding bottom (px)',
+			schema: Component.props.number().default(30),
+			type: 'number',
+		},
+		show_title: {
+			label: 'Show title',
+			schema: Component.props.boolean().default(true),
+			type: 'switch',
+		},
+		show_text: {
+			label: 'Show text',
+			schema: Component.props.boolean().default(true),
+			type: 'switch',
+		},
+		show_list: {
+			label: 'Show list',
+			schema: Component.props.boolean().default(true),
+			type: 'switch',
+		},
+		show_button: {
+			label: 'Show button',
+			schema: Component.props.boolean().default(true),
+			type: 'switch',
+		},
+		btn_link: {
+			label: 'Button link',
+			schema: Component.props.string().default('http://link'),
+			type: 'url',
+		},
+	});
+
+	const themes = {
+		white:     { bg: '#fff',    title: '#1A1916', text: '#1A1916', btn_bg: '#1A1916', btn_color: '#fff'    },
+		dark:      { bg: '#1a1916', title: '#fff',    text: '#fff',    btn_bg: '#fff',    btn_color: '#1A1916' },
+		blue:      { bg: '#0F87D7', title: '#fff',    text: '#fff',    btn_bg: '#FFF8B5', btn_color: '#1A1916' },
+		dark_blue: { bg: '#0C1C30', title: '#fff',    text: '#fff',    btn_bg: '#FFF8B5', btn_color: '#1A1916' },
+	};
+
+	const currentTheme = themes[props.theme] || themes['white'];
+	const bgColor      = props.bg_override || currentTheme.bg;
+	const titleColor   = currentTheme.title;
+	const textColor    = currentTheme.text;
+	const btnBg        = currentTheme.btn_bg;
+	const btnColor     = currentTheme.btn_color;
+
+	Component.context.set('text-list-theme', props.theme);
+
+	const isDark = props.theme === 'dark';
+</script>
+<template>
+<table class="w-100p" width="834" align="center"
+		:style="`background:${bgColor}; max-width:834px; margin:0 auto;`"
+		cellpadding="0" cellspacing="0" role="presentation">
+		<tr>
+			<td class="ptb-15 plr-15-370" :class="isDark ? 'l-white' : ''"
+				:style="`padding:${props.padding_top}px 20px ${props.padding_bottom}px;`">
+				<table width="700" align="center"
+					style="max-width:700px; width:100% !important; margin:0 auto;"
+					cellpadding="0" cellspacing="0">
+					<tr #if="props.show_title">
+						<td :style="`padding:0 0 12px; font:700 20px/28px Helvetica, Arial, sans-serif, Inter500; color:${titleColor};`">
+							<slot name="text_01">Bring projects to life</slot>
+						</td>
+					</tr>
+					<tr>
+						<td #if="props.show_text" :style="`padding:0 0 12px; font:16px/24px Helvetica, Arial, sans-serif, Inter; color:${textColor};`">
+							<slot name="text_02">I’m writing to you from Notion’s San Francisco office, looking at a portrait of computing pioneer Doug Engelbart. In his 1962 paper Augmenting Human Intellect: A Conceptual Framework” so <a target="_blank" :style="`color:${textColor}; text-decoration:none;`" href="http://link">click here</a></slot>
+						</td>
+					</tr>
+					<tr #if="props.show_list">
+						<td style="padding:0 0 12px 10px;">
+							<slot name="list"></slot>
+						</td>
+					</tr>
+					<tr #if="props.show_button">
+						<td style="padding:7px 0 0;">
+							<table cellpadding="0" cellspacing="0">
+								<tr class="active-t">
+									<td align="center" :style="`background:${btnBg}; mso-padding-alt:6px 10px; font:bold 16px/20px Arial, Helvetica, sans-serif; border-radius:8px;`">
+										<a target="_blank" :style="`color:${btnColor}; text-decoration:none; display:block; padding:6px 10px;`" :href="props.btn_link"><slot name="btn_text">Book a demo</slot></a>
+									</td>
+								</tr>
+							</table>
+						</td>
+					</tr>
+				</table>
+			</td>
+		</tr>
+	</table>
+</template>

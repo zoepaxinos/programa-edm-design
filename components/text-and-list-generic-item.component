@@ -1,0 +1,53 @@
+<script>
+  export const config = {
+  label: 'Text And List Item - Generic',
+  allowedParents: ['text-and-list-generic'],
+};
+
+  const themes = {
+    white:     { bullet: '#000', text: '#000' },
+    dark:      { bullet: '#fff', text: '#fff' },
+    blue:      { bullet: '#fff', text: '#fff' },
+    dark_blue: { bullet: '#fff', text: '#fff' },
+  };
+
+  const ctx = Component.context.get('text-list-theme') || 'white';
+  const t = themes[ctx] || themes['white'];
+
+  export const slots = Component.defineSlots({
+    text: {
+      schema: Component.slots.text(),
+      marks: ['bold', 'italic', 'color', 'link', 'linebreak'],
+    },
+  });
+
+  export const props = Component.defineProps({
+    marker: {
+      label: 'Marker (bullet or number)',
+      schema: Component.props.string().default('•'),
+      type: 'text',
+    },
+    marker_weight: {
+      label: 'Marker weight',
+      schema: Component.props.enum(['400', '700']).default('700'),
+      type: 'select',
+      options: [
+        { label: 'Regular (400)', value: '400' },
+        { label: 'Bold (700)',    value: '700' },
+      ],
+    },
+  });
+</script>
+<template>
+<table width="100%" cellpadding="0" cellspacing="0" role="presentation">
+    <tr>
+      <td width="10" valign="top" :style="`padding:0 0 2px; font:${props.marker_weight} 16px/24px Helvetica, Arial, sans-serif, Inter; color:${t.bullet};`">
+        ${props.marker}
+      </td>
+      <td width="3"></td>
+      <td :style="`padding:0 0 2px; font:16px/24px Helvetica, Arial, sans-serif, Inter; color:${t.text};`">
+        <slot name="text">Unlimited quote &amp; estimate history</slot>
+      </td>
+    </tr>
+  </table>
+</template>

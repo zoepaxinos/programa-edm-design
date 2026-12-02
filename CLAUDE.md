@@ -170,7 +170,7 @@ If you find yourself reasoning about `body_json`, `bodySource`, `envelopeDetails
 
 ## What's in `components/`
 
-Twenty-four production components plus six example template compositions and one prop-reference notes file. See `README.md` for the human-facing index of what each one does.
+Twenty-four production components, five `~Generic~`-family components, six example template compositions, and one prop-reference notes file. See `README.md` for the human-facing index of what each one does.
 
 Components by section:
 - **Header / hero**: `logo`, `simple-hero`, `display-hero`, `image-hero`
@@ -182,3 +182,4 @@ Components by section:
 - **Content**: `webinar-details`
 - **Footer**: `footer`, `editorial-footer`
 - **Master layout**: `main-layout` (the base `<x-base>` wrapper holding global CSS and the slot for everything)
+- **~Generic~ family** (coexist with originals, not replacements): `editorial-hero-generic` (↔ `display-hero`), `simple-hero-generic` (↔ `hero-simple`), `text-generic` (↔ `text`), `text-and-list-generic` + `text-and-list-generic-item` (↔ `text-points`). Synced from live CIO 2 Dec 2026. Note: `text-generic` and `text-and-list-generic` have no `#root` on the outer table.
