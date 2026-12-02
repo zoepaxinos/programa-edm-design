@@ -1,0 +1,101 @@
+<script>
+	export const config = {
+		label: "Editorial Hero - Generic",
+		allowedParents: ['x-section', 'x-box', 'main-layout'],
+			presets: [
+			{
+				label: "Editorial Hero - Generic",
+				content: `<editorial-hero-generic></editorial-hero-generic>`,
+        section: '~Generic~'
+			}
+		]
+	};
+
+	export const slots = Component.defineSlots({
+		meta_left: {
+			schema: Component.slots.text(),
+			marks: ['bold', 'italic', 'color', 'linebreak'],
+		},
+		meta_right: {
+			schema: Component.slots.text(),
+			marks: ['bold', 'italic', 'color', 'linebreak'],
+		},
+		heading: {
+			schema: Component.slots.text(),
+			marks: ['bold', 'italic', 'color', 'linebreak'],
+		},
+	});
+
+	export const props = Component.defineProps({
+		theme: {
+			label: 'Color theme',
+			schema: Component.props.enum(['light', 'dark']).default('light'),
+			type: 'select',
+			options: [
+				{ label: 'Light', value: 'light' },
+				{ label: 'Dark',  value: 'dark'  },
+			],
+		},
+		padding_top: {
+			label: 'Padding top (px)',
+			schema: Component.props.number().default(30),
+			type: 'number',
+		},
+		padding_bottom: {
+			label: 'Padding bottom (px)',
+			schema: Component.props.number().default(30),
+			type: 'number',
+		},
+	});
+
+	const themes = {
+		light: { bg: '#fff',     meta: '#7B736C', heading: '#1A1916' },
+		dark:  { bg: '#1A1916', meta: '#959493', heading: '#fff'     },
+	};
+
+	const currentTheme = themes[props.theme] || themes.light;
+	const bgColor      = currentTheme.bg;
+	const metaColor    = currentTheme.meta;
+	const headingColor = currentTheme.heading;
+</script>
+
+<template>
+<table class="w-100p" width="834" align="center"
+		:style="`background:${bgColor}; max-width:834px; margin:0 auto;`"
+		cellpadding="0" cellspacing="0" role="presentation">
+		<tr>
+			<td :class="{ 'l-white': props.theme === 'dark' }"
+				class="ptb-15 plr-15-370"
+				:style="`padding:${props.padding_top}px 20px ${props.padding_bottom}px;`">
+				<table width="700" align="center"
+					style="max-width:700px; width:100% !important; margin:0 auto;"
+					cellpadding="0" cellspacing="0" role="presentation">
+
+					<tr>
+						<td style="padding:0 0 24px;">
+							<table align="center" style="margin:0 auto;" cellpadding="0" cellspacing="0" role="presentation">
+								<tr>
+									<td :style="`font:400 12px/16px Lucida Console, Monaco, monospace, RobotoMono500; color:${metaColor}; text-transform:uppercase; letter-spacing:.08px;`">
+										<slot name="meta_left">OFFICE HOURS 002</slot>
+									</td>
+									<td width="40"></td>
+									<td :style="`font:400 12px/16px Lucida Console, Monaco, monospace, RobotoMono500; color:${metaColor}; text-transform:uppercase; letter-spacing:.08px;`">
+										<slot name="meta_right">MAY 2026</slot>
+									</td>
+								</tr>
+							</table>
+						</td>
+					</tr>
+
+					<tr>
+						<td class="fs-44 lh-45 ls-m02p" align="center"
+							:style="`font:82px/83px Times New Roman, Times, serif; color:${headingColor}; letter-spacing:-2.5px;`">
+							<slot name="heading">First look at Presentations</slot>
+						</td>
+					</tr>
+
+				</table>
+			</td>
+		</tr>
+	</table>
+</template>

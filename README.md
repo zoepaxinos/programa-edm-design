@@ -42,7 +42,7 @@ Working library of every Customer.io custom component in Programa's production w
 ### Image blocks
 | File | Tag | What it does |
 |---|---|---|
-| `image-block.component` | `<image-block>` | Standalone image with configurable width, aspect ratio, border, border radius. Full-bleed and 1:1 square variants supported. |
+| `image-block.component` | `<image-block>` | Standalone image with configurable width, aspect ratio, border, border radius. Full-bleed and 1:1 square variants supported. Link is optional — a set link wraps the image in an `<a>`, an empty link renders a bare `<img>` (Outlook-safe). 4 bg themes (light/dark/blue/dark_blue). Synced to live CIO 2 Dec 2026. |
 | `image-feature-list.component` | `<image-feature-list-block>` | Image card on top + title + body + 6-item feature list + Book a demo button. |
 
 ### Callouts
@@ -79,6 +79,20 @@ Working library of every Customer.io custom component in Programa's production w
 |---|---|---|
 | `footer.component` | `<footer-new>` | Main email footer — 5 social icon buttons, image-based Login + Get started, copyright + legal links row. |
 | `editorial-footer.component` | `<editorial-footer>` | Narrow centred editorial footer — tagline + 5 social icons + copyright/unsubscribe. |
+
+### ~Generic~ family
+
+A parallel set of simplified blocks that live in Customer.io's `~Generic~` Insert section. They **coexist** with the originals above (they do not replace them) — existing templates keep referencing the original tags. Synced verbatim from the live CIO workspace, 2 Dec 2026.
+
+| File | Tag | What it does | Forked from |
+|---|---|---|---|
+| `editorial-hero-generic.component` | `<editorial-hero-generic>` | Editorial hero — two mono meta lines + 82px Times headline (weight 400, not display-hero's 300). | `display-hero` |
+| `simple-hero-generic.component` | `<simple-hero-generic>` | Tag pill + serif heading + body. `tag_font` feature removed (pill only, always shown). | `hero-simple` |
+| `text-generic.component` | `<text-generic>` | Simple two-text block (optional serif heading + body). No button. `maxw-340 t-c` mobile classes. No `#root`. | `text` |
+| `text-and-list-generic.component` | `<text-and-list-generic>` | Title + body + dynamic bullet list + themed CTA. 4 themes + bg override. Wrap of the row below. No `#root`. | `text-points` |
+| `text-and-list-generic-item.component` | `<text-and-list-generic-item>` | Child list row — per-item marker + weight, reads theme via context. Lives in the wrap's `list` slot. | (new) |
+
+> Note: `text-generic` and `text-and-list-generic` have no `#root` on their outer table (the originals do). They render in CIO, but if a generic block won't drag-and-drop, check `#root` first (see `CLAUDE.md` hard rules).
 
 ### Example template compositions
 

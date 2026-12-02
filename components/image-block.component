@@ -30,6 +30,11 @@
 //   - full_width + square_ratio together → 834×834px full-bleed square
 //   - image_link set    → wraps image in <a> (conditional via #if="hasLink")
 //   - image_link empty  → renders bare <img> (no click-to-nowhere)
+//
+// Synced from the live Customer.io workspace on 2 Dec 2026: the hasLink fix
+// (conditional <a> wrap, Outlook-safe empty-link rendering) plus four-theme
+// background support (light / dark / blue / dark_blue). Keep in sync with CIO
+// — do not reintroduce the unconditional <a> wrap or drop the blue themes.
 
 export const config = {
   label: "Image Block",
@@ -41,11 +46,13 @@ export const config = {
 export const props = Component.defineProps({
   theme: {
     label: "Color theme",
-    schema: Component.props.enum(["light", "dark"]).default("light"),
+    schema: Component.props.enum(["light", "dark", "blue", "dark_blue"]).default("light"),
     type: "select",
     options: [
-      { label: "Light", value: "light" },
-      { label: "Dark",  value: "dark"  }
+      { label: "Light",     value: "light"     },
+      { label: "Dark",      value: "dark"      },
+      { label: "Blue",      value: "blue"      },
+      { label: "Dark Blue", value: "dark_blue" }
     ]
   },
   image_src: {
@@ -103,7 +110,7 @@ export const props = Component.defineProps({
   },
 });
 
-const themes  = { light: { bg: "#ffffff" }, dark: { bg: "#1A1916" } };
+const themes  = { light: { bg: "#ffffff" }, dark: { bg: "#1A1916" }, blue: { bg: "#0F87D7" }, dark_blue: { bg: "#0C1C30" } };
 const bgColor = (themes[props.theme] || themes["light"]).bg;
 
 const effectiveWidth = props.full_width ? 834 : 700;
@@ -123,7 +130,6 @@ const sidePadding     = props.full_width ? "0px" : "20px";
 const paddingStyle    = { padding: props.padding_top + "px " + sidePadding + " " + props.padding_bottom + "px" };
 const hasLink         = props.image_link && props.image_link.trim() !== "";
 </script>
-
 <template>
 <table #root width="834" align="center"
        :style="`max-width:834px;width:100%;margin:0 auto;background:${bgColor};`"
